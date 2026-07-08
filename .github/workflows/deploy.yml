@@ -28,11 +28,17 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      - name: Stage site files
+        # Publish ONLY the files the web app needs. Governance docs (AGENTS.md,
+        # docs/, 修正紀錄.md, ...) and dev config stay out of the public Pages site.
+        run: |
+          mkdir -p _site
+          cp index.html manifest.json service-worker.js icon-192.png icon-512.png _site/
+
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Uploads the entire root directory (which includes index.html, manifest, and icons)
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

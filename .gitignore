@@ -10,3 +10,6 @@ venv_pack/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local AI / preview tooling (per-machine, not for the repo)
+.claude/

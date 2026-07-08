@@ -117,3 +117,47 @@ Implement real version detection and user-prompted updates on both paths:
 None currently; revisit if users report missing the update banner (e.g. it renders
 behind other fixed-position UI) or if GitHub Pages CORS/caching ever blocks the
 cross-origin `manifest.json` fetch used for the `file://` check.
+
+## DEC-004
+
+### Date
+2026-07-08
+
+### Topic
+Scope GitHub Pages Deployment to Web-App Files Only
+
+### Context
+The deploy workflow uploaded the entire repository root (`path: '.'`) to GitHub Pages.
+Because Pages is public, this served every governance/dev file (AGENTS.md, docs/,
+修正紀錄.md, playbooks/, AI config, etc.) at the public site URL, not just the web app.
+
+### Alternatives Considered
+1. **Keep `path: '.'` and just delete a few files**: Reduces clutter but still
+   publishes all remaining governance docs publicly, and re-clutters as new docs are
+   added.
+2. **Move the app into a `docs/` or `public/` subfolder and publish that**: Cleaner
+   long-term, but a larger restructure that would change local `file://` usage and
+   break the existing flat-folder distribution (`啟動並更新.bat` sits beside
+   `index.html`).
+
+### Selected Solution
+Add a "Stage site files" step in `deploy.yml` that copies only the five web-app files
+(`index.html`, `manifest.json`, `service-worker.js`, `icon-192.png`, `icon-512.png`)
+into `_site/`, and upload `_site` instead of the repo root.
+
+### Reason
+- Keeps the repo's flat layout (local double-click use and the BAT updater unchanged).
+- Publishes the minimum public surface; governance docs stay in the repo but off the
+  public site.
+- The published file URLs are identical, so `update.ps1` and the `file://` version
+  check keep working without changes.
+
+### Consequences
+- Governance docs / playbooks / AI config are no longer reachable via the Pages URL.
+- Any new file that must be web-served has to be added to the `cp` list in
+  `deploy.yml` explicitly.
+
+### Future Review Conditions
+Revisit if the web app grows more static assets (add them to the staging step), or if
+a future need arises to publish docs (e.g. a project site) — then a dedicated docs
+path or branch would be preferable to widening this list.

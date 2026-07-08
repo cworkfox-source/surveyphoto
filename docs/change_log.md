@@ -483,3 +483,69 @@ PASS
   and no-digit fallback (`P`→P/P2/P3).
 - Verified all three validation guards fire: per-point `0`, empty start point, and
   no-photos each produced the correct `alert` message.
+
+## 2026-07-08 17:20
+
+### Type
+Refactor
+
+### Summary
+Repository/deploy cleanup: remove unnecessary tracked files, scope the Pages deploy
+to web-app files only, and shrink the PWA icons.
+
+### Files Changed
+- ai_rules.md (deleted)
+- playbooks/embeddable-python-packaging/** (deleted — 5 files)
+- .claude/launch.json (removed from repo; kept locally, now gitignored)
+- .gitignore (modified — added `.claude/`)
+- .github/workflows/deploy.yml (modified)
+- icon-512.png (re-encoded)
+- icon-192.png (re-encoded)
+- index.html / service-worker.js / manifest.json (version bump to 1.12.0)
+- docs/project_status.md / docs/change_log.md / docs/decision_log.md (modified)
+- 修正紀錄.md (modified)
+
+### Reason
+User asked which tracked files were unnecessary and then to remove them. Review found:
+(1) `deploy.yml` published the entire repo root (`path: '.'`) to public GitHub Pages,
+so all governance/dev files were publicly served; (2) `ai_rules.md` was a
+format-broken, superseded duplicate of `AGENTS.md`; (3) `playbooks/` was a Python
+packaging guide irrelevant to this pure HTML/CSS/JS app; (4) `.claude/launch.json`
+was a per-machine preview config accidentally committed; (5) `icon-512.png` was
+actually 1024×1024 (mislabeled 512 in the manifest) and 530K.
+
+### Implementation Details
+- `git rm` on `ai_rules.md`, `playbooks/` (recursive), and `.claude/launch.json`;
+  added `.claude/` to `.gitignore` (the local preview config is recreated on demand
+  and no longer tracked).
+- Rewrote `deploy.yml`: added a "Stage site files" step that copies only
+  `index.html`, `manifest.json`, `service-worker.js`, `icon-192.png`, `icon-512.png`
+  into `_site/`, and changed the upload artifact path from `.` to `_site`. The Pages
+  URLs for those 5 files are unchanged, so `update.ps1` and the `file://` version
+  check still resolve correctly.
+- Re-encoded icons with Pillow: `icon-512.png` resized 1024→512 (LANCZOS) then
+  palette-quantized (256-color, FASTOCTREE) → 530K→52K; `icon-192.png`
+  palette-quantized → 52K→12K. Both visually compared against originals at icon
+  scale with no perceptible quality loss; `icon-512.png` now matches its declared
+  512×512 manifest size.
+- Bumped `APP_VERSION` / `CACHE_NAME` / manifest `version` to `1.12.0` so the service
+  worker cache refreshes and clients pick up the smaller icons.
+
+### Impact Analysis
+- Public GitHub Pages site now serves only the 5 web-app files; governance docs,
+  playbooks, and AI config are no longer publicly accessible.
+- Total icon payload dropped from ~582K to ~64K, speeding first load / cache install.
+- No change to app behavior, `update.ps1`, or the on-Pages file URLs.
+- `.claude/launch.json` remains on the developer's disk (gitignored) for local preview.
+
+### Verification Result
+PASS
+- Served the folder locally; with Service Worker/caches cleared, `index.html`,
+  `manifest.json`, `service-worker.js`, `icon-192.png`, `icon-512.png` all returned
+  200 and `manifest.json` reported version `1.12.0`, with no console errors.
+- Visually verified both re-encoded icons render correctly (survey-lens logo intact,
+  no banding at icon scale).
+- Confirmed `git status` shows `ai_rules.md`, `playbooks/**`, and
+  `.claude/launch.json` staged for deletion, and that the recreated local
+  `.claude/launch.json` is ignored (not re-added).
+- Re-read `deploy.yml` for correct YAML structure (staging step + `_site` artifact).

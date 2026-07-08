@@ -1,7 +1,7 @@
 # Project Overview
 
 ## Current Version
-1.11.0 (2026-07-08)
+1.12.0 (2026-07-08)
 
 ## Project Goals
 Provide a single-file, offline browser tool for arranging survey photos,
@@ -54,6 +54,12 @@ the browser print/PDF workflow.
 - Added a sidebar "批次自動點號" (batch auto-numbering) tool that fills base point
   numbers across all photos from a start value and photos-per-point count, matching
   the field habit of taking a fixed 2–3 photos per control point (2026-07-08).
+- Repository/deploy cleanup: removed the unrelated Python packaging playbook
+  (`playbooks/`), the superseded `ai_rules.md`, and the per-machine `.claude/`
+  preview config (now gitignored); scoped `deploy.yml` to publish only the web-app
+  files so governance docs no longer go public; and re-encoded the PWA icons
+  (icon-512 was mislabeled 1024px → resized to 512px + palette-quantized 530K→52K,
+  icon-192 52K→12K) (2026-07-08).
 
 ## Features In Development
 (none)
@@ -82,6 +88,10 @@ N/A. The app is a browser-only local tool and does not expose a network API.
 
 ## Deployment Process
 Open `index.html` directly in a modern browser, or serve the folder through a local HTTP server for verification.
+For the hosted PWA, pushing to `main` triggers `.github/workflows/deploy.yml`, which
+stages only the web-app files (`index.html`, `manifest.json`, `service-worker.js`,
+`icon-192.png`, `icon-512.png`) into `_site/` and publishes that to GitHub Pages —
+governance docs and dev tooling are intentionally excluded from the public site.
 
 ## Dependencies
 No application dependencies. Verification may use a local Python HTTP server and browser automation.
