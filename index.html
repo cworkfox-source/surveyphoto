@@ -448,6 +448,29 @@
       font-size: 14px;
     }
 
+    input.index-badge {
+      text-align: center;
+      padding: 0;
+      cursor: text;
+      font-family: inherit;
+    }
+
+    input.index-badge::-webkit-outer-spin-button,
+    input.index-badge::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input.index-badge {
+      -moz-appearance: textfield;
+    }
+
+    input.index-badge:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
     .thumb {
       width: 88px;
       height: 88px;
@@ -1339,6 +1362,7 @@
       els.editorGrid.addEventListener("click", handleEditorClick);
       els.editorGrid.addEventListener("input", handleEditorInput);
       els.editorGrid.addEventListener("keydown", handleEditorKeydown);
+      els.editorGrid.addEventListener("focusout", handleEditorFocusOut);
 
       els.b90ImportBtn.addEventListener("click", () => els.b90FileInput.click());
       els.b90FileInput.addEventListener("change", (e) => {
@@ -1492,7 +1516,7 @@
           <article class="photo-card" data-id="${photo.id}">
             <div class="sort-col">
               <button class="sort-btn" type="button" data-action="move-up" ${index === 0 ? "disabled" : ""} title="向上移">▲</button>
-              <div class="index-badge">${index + 1}</div>
+              <input class="index-badge" type="number" min="1" max="${state.photos.length}" step="1" value="${index + 1}" data-action="jump-index" title="輸入數字後按 Enter 直接跳到該張位置">
               <button class="sort-btn" type="button" data-action="move-down" ${index === state.photos.length - 1 ? "disabled" : ""} title="向下移">▼</button>
             </div>
             <div class="thumb">
@@ -1574,6 +1598,12 @@
     }
 
     function handleEditorKeydown(event) {
+      if (event.key === "Enter" && event.target.classList.contains("index-badge")) {
+        event.preventDefault();
+        commitIndexJump(event.target);
+        return;
+      }
+
       if (event.key !== "Enter" || !event.target.classList.contains("point-base-input")) return;
       event.preventDefault();
 
@@ -1583,6 +1613,26 @@
         next.focus();
         next.select();
       }
+    }
+
+    function handleEditorFocusOut(event) {
+      const input = event.target;
+      if (!input.classList || !input.classList.contains("index-badge")) return;
+      commitIndexJump(input);
+    }
+
+    function commitIndexJump(input) {
+      const card = input.closest(".photo-card");
+      const id = card?.dataset.id;
+      if (!id) return;
+
+      const targetPosition = parseInt(input.value, 10);
+      if (Number.isNaN(targetPosition)) {
+        renderEditorList();
+        return;
+      }
+
+      movePhotoTo(id, targetPosition - 1);
     }
 
     function syncDisplayInputs() {
@@ -1619,6 +1669,30 @@
       if (nextIndex < 0 || nextIndex >= state.photos.length) return;
 
       [state.photos[index], state.photos[nextIndex]] = [state.photos[nextIndex], state.photos[index]];
+      recalculateNumbering();
+      renderAll();
+
+      requestAnimationFrame(() => {
+        const card = els.editorGrid.querySelector(`.photo-card[data-id="${id}"]`);
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        card.classList.add("flash");
+        setTimeout(() => card.classList.remove("flash"), 600);
+      });
+    }
+
+    function movePhotoTo(id, targetIndex) {
+      const index = state.photos.findIndex((photo) => photo.id === id);
+      if (index === -1) return;
+
+      const clampedIndex = Math.max(0, Math.min(state.photos.length - 1, targetIndex));
+      if (clampedIndex === index) {
+        renderEditorList();
+        return;
+      }
+
+      const [photo] = state.photos.splice(index, 1);
+      state.photos.splice(clampedIndex, 0, photo);
       recalculateNumbering();
       renderAll();
 

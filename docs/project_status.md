@@ -1,7 +1,7 @@
 # Project Overview
 
 ## Current Version
-1.7.0 (2026-07-08)
+1.8.0 (2026-07-08)
 
 ## Project Goals
 Provide a single-file, offline browser tool for arranging survey photos,
@@ -13,7 +13,8 @@ the browser print/PDF workflow.
 - Drag-and-drop photo import with page-navigation prevention.
 - Case name and survey date metadata for page headers and footers.
 - Automatic point numbering from a base point number, with manual override and reset.
-- Per-photo note editing, ordering, 90-degree rotation, single delete, and clear all.
+- Per-photo note editing, ordering (step-by-step up/down or direct jump-to-position via
+  the numbered order badge), 90-degree rotation, single delete, and clear all.
 - A4/A3 paper size, portrait/landscape orientation, and 2/4/6 photos per page.
 - Photo display modes: original ratio and fill without cropping.
 - Output quality modes: original, clear, and standard, backed by browser-local JPEG cache for converted modes.
@@ -32,6 +33,9 @@ the browser print/PDF workflow.
 - Added manifest configuration, service worker caching, and meta links to enable fully offline PWA operations (2026-07-08).
 - Set up local git repository and initialized GitHub Actions `.github/workflows/deploy.yml` deployment script (2026-07-08).
 - Implemented local version detection in `index.html` and created `啟動並更新.bat` and `update.ps1` for local folder auto-updates (2026-07-08).
+- Added direct jump-to-position reordering: the photo order badge is now an editable
+  number input; typing a target position and pressing Enter (or moving focus away)
+  moves the photo straight to that position instead of stepping one slot at a time (2026-07-08).
 
 ## Features In Development
 (none)

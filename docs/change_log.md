@@ -186,3 +186,57 @@ Zero breaking changes. The update warning only triggers on local `file://` execu
 ### Verification Result
 PASS
 - Tested running `啟動並更新.bat` locally; successfully checked connection, downloaded all 5 files from GitHub Pages, and launched the browser with exit code 0.
+
+## 2026-07-08 15:10
+
+### Type
+Feature
+
+### Summary
+Add direct jump-to-position reordering for photos in the editor list, so the user can
+type a target position instead of clicking up/down arrows repeatedly.
+
+### Files Changed
+- index.html (modified)
+- docs/project_status.md (modified)
+- docs/change_log.md (modified)
+- 修正紀錄.md (modified)
+- 專案功能.md (modified)
+
+### Reason
+User requested a way to move a photo (e.g. the 10th photo) straight to a specific
+position (e.g. position 1) by typing a number, rather than clicking the up/down
+arrow buttons one step at a time.
+
+### Implementation Details
+- Changed the numeric order badge (`.index-badge`) in each photo card from a static
+  `<div>` to an editable `<input type="number" min="1" max="{count}">`, styled to
+  keep the original badge look via new `input.index-badge` CSS rules.
+- Added `commitIndexJump(input)`, called from a new `focusout` listener on
+  `#editor-grid` and from the existing `keydown` handler when Enter is pressed on
+  the index input, both routing to a new `movePhotoTo(id, targetIndex)` function.
+- `movePhotoTo` clamps the requested position into `[0, photos.length - 1]`, splices
+  the photo out and reinserts it at the target index, then calls
+  `recalculateNumbering()` / `renderAll()` and flashes/scrolls the moved card into
+  view (mirroring the existing `movePhoto` single-step behavior).
+- Non-numeric input falls back to `renderEditorList()`, which re-renders the badge
+  back to the photo's actual current position.
+- Existing single-step `movePhoto` (▲/▼ buttons) is unchanged and still available.
+
+### Impact Analysis
+- Only affects the photo editor list ordering UI; numbering recalculation, print
+  preview, CSV export, rotation, and delete flows are unaffected since they already
+  react to `state.photos` order changes.
+- No change to data structures or output formats.
+
+### Verification Result
+PASS
+- Loaded `http://127.0.0.1:8765/index.html` through the in-app browser (service
+  worker cache cleared between reloads to avoid testing a stale cached copy).
+- Loaded 10 mock photos via `addFiles`.
+- Set the last photo's order input to `1` and pressed Enter: photo moved to position 1,
+  full order list confirmed via `state.photos`.
+- Triggered `focusout` (click-away) on an order input with value `99` (above the
+  9-photo max) and confirmed the photo clamped to the last position.
+- Set an order input to `0` and confirmed the photo clamped to the first position.
+- Confirmed no console errors during any of the above.
