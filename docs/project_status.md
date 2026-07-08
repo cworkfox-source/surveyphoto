@@ -25,10 +25,13 @@ the browser print/PDF workflow.
 - Dynamic layout presets (A4/A3, portrait/landscape, 2/4/6 photos per page).
 - B90 survey data helper layout parser.
 - Automatic CD deployment to GitHub Pages via GitHub Actions.
+- Local HTML execution update check (alerts users of cloud updates when run via `file://`).
+- Windows batch updater launcher (`啟動並更新.bat` + `update.ps1` using native PowerShell).
 
 ## Completed Features
 - Added manifest configuration, service worker caching, and meta links to enable fully offline PWA operations (2026-07-08).
 - Set up local git repository and initialized GitHub Actions `.github/workflows/deploy.yml` deployment script (2026-07-08).
+- Implemented local version detection in `index.html` and created `啟動並更新.bat` and `update.ps1` for local folder auto-updates (2026-07-08).
 
 ## Features In Development
 (none)

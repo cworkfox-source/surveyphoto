@@ -150,3 +150,39 @@ No breaking changes. Standard local file usage remains unaffected. The service w
 
 ### Verification Result
 PASS
+
+## 2026-07-08 13:35
+
+### Type
+Feature
+
+### Summary
+Implement local file version check and Windows BAT updater launcher.
+
+### Files Changed
+- index.html (modified)
+- manifest.json (modified)
+- service-worker.js (modified)
+- 啟動並更新.bat (created)
+- update.ps1 (created)
+- docs/project_status.md (modified)
+- docs/decision_log.md (modified)
+- docs/change_log.md (modified)
+
+### Reason
+User wanted to run the tool locally as a physical HTML file while still having the ability to auto-detect updates and update files. Since browser security prevents local HTML files from directly writing to the disk, this hybrid solution utilizes JavaScript in `index.html` to check the remote version on GitHub Pages, and a Windows batch script (`啟動並更新.bat` + `update.ps1` using native PowerShell) to safely pull updates from the cloud when triggered.
+
+### Implementation Details
+- Added version check logic in `index.html` that triggers when `location.protocol === 'file:'`.
+- Designed a fixed top warning banner in `index.html` alerting the user to close the page and double-click the BAT file when a new version is found.
+- Added version metadata to `manifest.json`.
+- Created an ASCII-safe `啟動並更新.bat` that runs the update script.
+- Created `update.ps1` to fetch all core files (`index.html`, `manifest.json`, `service-worker.js`, and icons) from GitHub Pages and overwrite the local copy, launching the application afterward.
+- Removed immediate takeover `self.skipWaiting()` from the service worker install event in `service-worker.js`.
+
+### Impact Analysis
+Zero breaking changes. The update warning only triggers on local `file://` execution. Standard web-based PWA deployment remains fully intact.
+
+### Verification Result
+PASS
+- Tested running `啟動並更新.bat` locally; successfully checked connection, downloaded all 5 files from GitHub Pages, and launched the browser with exit code 0.
