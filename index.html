@@ -292,6 +292,30 @@
       gap: 8px;
     }
 
+    .batch-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      padding: 8px 10px;
+      outline: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .batch-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .batch-hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     .segmented {
       display: flex;
       gap: 3px;
@@ -359,12 +383,6 @@
       background: var(--primary-dark);
       color: #fff;
       transform: translateY(-1px);
-    }
-
-    .btn.success {
-      border-color: rgba(5, 150, 105, 0.45);
-      color: #047857;
-      background: #ecfdf5;
     }
 
     .btn.danger {
@@ -1130,10 +1148,28 @@
           <span>支援 JPG、PNG、WebP，可一次匯入多張</span>
           <input id="file-input" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden>
         </label>
-        <button class="btn success" type="button" id="mock-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9ZM8 10l1.5-3.5L13 5 9.5 3.5 8 0 6.5 3.5 3 5l3.5 1.5L8 10Zm10 14 1.5-3.5L23 19l-3.5-1.5L18 14l-1.5 3.5L13 19l3.5 1.5L18 24ZM4.7 20.7 3.3 19.3 16.6 6l1.4 1.4L4.7 20.7Z"/></svg>
-          載入 6 張示範照片
-        </button>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 10V8h-4V4h-2v4h-4V4H8v4H4v2h4v4H4v2h4v4h2v-4h4v4h2v-4h4v-2h-4v-4h4Zm-6 4h-4v-4h4v4Z"/></svg>
+          批次自動點號
+        </div>
+        <div class="control-stack">
+          <div class="control-item">
+            <span class="control-label">起始點號</span>
+            <input id="batch-start-point" class="batch-input" type="text" value="P001" placeholder="例：P001">
+          </div>
+          <div class="control-item">
+            <span class="control-label">每點照片數</span>
+            <input id="batch-per-point" class="batch-input" type="number" min="1" step="1" value="2">
+          </div>
+          <button class="btn primary" type="button" id="batch-apply-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9ZM8 10l1.5-3.5L13 5 9.5 3.5 8 0 6.5 3.5 3 5l3.5 1.5L8 10Zm10 14 1.5-3.5L23 19l-3.5-1.5L18 14l-1.5 3.5L13 19l3.5 1.5L18 24ZM4.7 20.7 3.3 19.3 16.6 6l1.4 1.4L4.7 20.7Z"/></svg>
+            一鍵自動套用
+          </button>
+          <p class="batch-hint">依清單順序，每 N 張套用同一點號，點號會自動遞增（P001、P002…）。</p>
+        </div>
       </section>
 
       <section class="section">
@@ -1269,7 +1305,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "1.9.0";
+    const APP_VERSION = "1.11.0";
     const REMOTE_BASE_URL = "https://cworkfox-source.github.io/surveyphoto";
 
     function compareVersions(a, b) {
@@ -1407,6 +1443,9 @@
       els.b90ImportBtn = document.getElementById("b90-import-btn");
       els.b90FileInput = document.getElementById("b90-file-input");
       els.b90TextArea = document.getElementById("b90-text-area");
+      els.batchStartPoint = document.getElementById("batch-start-point");
+      els.batchPerPoint = document.getElementById("batch-per-point");
+      els.batchApplyBtn = document.getElementById("batch-apply-btn");
     }
 
     function bindEvents() {
@@ -1464,11 +1503,14 @@
         resizeObserver.observe(els.previewDesk);
       }
 
-      document.getElementById("mock-btn").addEventListener("click", loadMockData);
       document.getElementById("print-btn").addEventListener("click", triggerPrint);
       document.getElementById("guide-btn").addEventListener("click", openGuideModal);
       document.getElementById("csv-btn").addEventListener("click", exportCSV);
       document.getElementById("reset-overrides-btn").addEventListener("click", resetNumberingOverrides);
+      els.batchApplyBtn.addEventListener("click", applyBatchNumbering);
+      els.batchPerPoint.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") applyBatchNumbering();
+      });
       document.getElementById("clear-btn").addEventListener("click", clearAllPhotos);
       document.getElementById("modal-close").addEventListener("click", closeGuideModal);
       els.guideModal.addEventListener("click", (event) => {
@@ -1838,6 +1880,52 @@
       state.photos.forEach((photo) => {
         photo.isOverride = false;
       });
+      recalculateNumbering();
+      renderAll();
+    }
+
+    // 依起始點號與遞增量產生點號，保留前綴與數字位數（P001 → P002；控制點5 → 控制點6）
+    function batchPointBaseAt(startPoint, groupIndex) {
+      const match = startPoint.match(/^(.*?)(\d+)$/);
+      if (!match) {
+        // 起始點號沒有結尾數字時，第一組沿用原字串，之後在後面加序號
+        return groupIndex === 0 ? startPoint : `${startPoint}${groupIndex + 1}`;
+      }
+      const prefix = match[1];
+      const digits = match[2];
+      const num = parseInt(digits, 10) + groupIndex;
+      return `${prefix}${String(num).padStart(digits.length, "0")}`;
+    }
+
+    function applyBatchNumbering() {
+      if (state.photos.length === 0) {
+        alert("目前沒有照片，請先匯入照片再套用批次點號。");
+        return;
+      }
+
+      const startPoint = els.batchStartPoint.value.trim();
+      const perPoint = parseInt(els.batchPerPoint.value, 10);
+
+      if (!startPoint) {
+        alert("請輸入起始點號，例如 P001。");
+        els.batchStartPoint.focus();
+        return;
+      }
+      if (!Number.isInteger(perPoint) || perPoint < 1) {
+        alert("每點照片數必須是大於 0 的整數。");
+        els.batchPerPoint.focus();
+        return;
+      }
+
+      const hasExisting = state.photos.some((photo) => photo.pointBase.trim() !== "" || photo.isOverride);
+      if (hasExisting && !confirm("批次套用會覆蓋所有照片目前的基礎點號與手動編號，是否繼續？")) return;
+
+      state.photos.forEach((photo, index) => {
+        const groupIndex = Math.floor(index / perPoint);
+        photo.pointBase = batchPointBaseAt(startPoint, groupIndex);
+        photo.isOverride = false;
+      });
+
       recalculateNumbering();
       renderAll();
     }
@@ -2242,58 +2330,6 @@
       return `"${text.replace(/"/g, '""')}"`;
     }
 
-    function loadMockData() {
-      if (state.photos.length > 0 && !confirm("載入示範照片會清空目前清單，是否繼續？")) return;
-
-      state.photos.forEach(revokePhotoUrls);
-      state.photos = [];
-
-      const mockItems = [
-        ["IMG_3821_P001.JPG", "#2563eb", "P001", "點位 P001 - 北側"],
-        ["IMG_3822_P001.JPG", "#059669", "P001", "點位 P001 - 南側"],
-        ["IMG_3823_P002.JPG", "#d97706", "P002", "點位 P002 - 入口"],
-        ["IMG_3824_P002.JPG", "#db2777", "P002", "點位 P002 - 周邊"],
-        ["IMG_3825_P003.JPG", "#7c3aed", "P003", "點位 P003 - 全景"],
-        ["IMG_3826_P003.JPG", "#0891b2", "P003", "點位 P003 - 細部"]
-      ];
-
-      mockItems.forEach(([name, color, pointBase, text], index) => {
-        const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-            <rect width="800" height="600" fill="${color}"/>
-            <path d="M0 300h800M400 0v600" stroke="rgba(255,255,255,.24)" stroke-width="4"/>
-            <circle cx="400" cy="300" r="126" fill="none" stroke="white" stroke-width="8" stroke-dasharray="12 8"/>
-            <path d="M400 130v340M230 300h340" stroke="#ef4444" stroke-width="6"/>
-            <circle cx="400" cy="300" r="10" fill="#ef4444"/>
-            <rect x="34" y="34" width="350" height="70" rx="8" fill="rgba(15,23,42,.68)"/>
-            <text x="52" y="78" font-family="Arial, sans-serif" font-size="24" fill="#fff">LAT 25.0339 N / LON 121.5644 E</text>
-            <text x="400" y="516" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#fff">${escapeSvg(text)}</text>
-            <text x="760" y="56" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fff">${escapeSvg(name)}</text>
-          </svg>
-        `;
-        const blob = new Blob([svg], { type: "image/svg+xml" });
-        const file = new File([blob], name, { type: "image/svg+xml" });
-        state.photos.push({
-          id: makeId(),
-          file,
-          originalName: name,
-          imageUrl: URL.createObjectURL(blob),
-          pointBase,
-          pointSeq: 1,
-          displayNo: "",
-          note: `示範照片 ${index + 1}`,
-          rotation: 0,
-          isOverride: false,
-          outputCache: {}
-        });
-      });
-
-      els.projectCaseName.value = "示範工程測量照片";
-      updateMetaInfo();
-      recalculateNumbering();
-      renderAll();
-    }
-
     function escapeHtml(value) {
       return String(value ?? "")
         .replace(/&/g, "&amp;")
@@ -2304,10 +2340,6 @@
     }
 
     function escapeAttr(value) {
-      return escapeHtml(value);
-    }
-
-    function escapeSvg(value) {
       return escapeHtml(value);
     }
   </script>

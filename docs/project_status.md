@@ -1,7 +1,7 @@
 # Project Overview
 
 ## Current Version
-1.9.0 (2026-07-08)
+1.11.0 (2026-07-08)
 
 ## Project Goals
 Provide a single-file, offline browser tool for arranging survey photos,
@@ -13,6 +13,9 @@ the browser print/PDF workflow.
 - Drag-and-drop photo import with page-navigation prevention.
 - Case name and survey date metadata for page headers and footers.
 - Automatic point numbering from a base point number, with manual override and reset.
+- Batch auto-numbering tool: given a starting point number and photos-per-point count,
+  one click fills every photo's base point number in list order, auto-incrementing per
+  group while preserving the prefix and zero-padding width.
 - Per-photo note editing, ordering (step-by-step up/down or direct jump-to-position via
   the numbered order badge), 90-degree rotation, single delete, and clear all.
 - A4/A3 paper size, portrait/landscape orientation, and 2/4/6 photos per page.
@@ -46,6 +49,11 @@ the browser print/PDF workflow.
   `manifest.json`, and a Service-Worker update-available banner for the hosted PWA;
   the earlier changelog entries describing this as already done were inaccurate —
   only the BAT/PS1 downloader existed in `index.html` until now (2026-07-08).
+- Removed the demo/sample photo generator (the "載入 6 張示範照片" button and its
+  mock-SVG-photo data) per user request (2026-07-08).
+- Added a sidebar "批次自動點號" (batch auto-numbering) tool that fills base point
+  numbers across all photos from a start value and photos-per-point count, matching
+  the field habit of taking a fixed 2–3 photos per control point (2026-07-08).
 
 ## Features In Development
 (none)
