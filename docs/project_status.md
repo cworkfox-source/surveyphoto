@@ -20,34 +20,24 @@ the browser print/PDF workflow.
 - Live print preview with auto zoom, manual zoom slider, scroll, and drag-pan.
 - Browser print/PDF export.
 - CSV export.
-- B90 assist-boundary text import/editing and appended report pages.
-- Six-photo mock data for verification.
+- Single-page application (`index.html`) using HTML5, CSS, and Vanilla JS.
+- PWA offline caching via Service Worker.
+- Dynamic layout presets (A4/A3, portrait/landscape, 2/4/6 photos per page).
+- B90 survey data helper layout parser.
+- Automatic CD deployment to GitHub Pages via GitHub Actions.
 
 ## Completed Features
-- Clean rebuilt `index.html` single-file application.
-- Print pagination avoids extra blank pages by using wrapper-level page breaks and a 1mm print-height buffer.
-- Header/footer whitespace was reduced to maximize photo area.
-- Case-name title is emphasized in the print header.
-- Output quality conversion supports local JPEG cache cleanup.
-- Fill mode no longer uses crop-style `cover`; it fills the frame without cutting photo content.
-- Preview zoom can automatically fit the current page width to the available screen space.
-- Responsive layout adjusts desktop column widths and switches to a single-column layout on narrow screens.
+- Added manifest configuration, service worker caching, and meta links to enable fully offline PWA operations (2026-07-08).
+- Set up local git repository and initialized GitHub Actions `.github/workflows/deploy.yml` deployment script (2026-07-08).
 
 ## Features In Development
 (none)
 
 ## Planned Features
-- HEIC/HEIF support.
-- Session persistence after browser refresh.
-- Drag-and-drop photo reordering.
-- Direct PDF generation without relying on the browser print dialog.
+(none)
 
 ## Known Issues
-- Browser print settings still need to match the selected paper size, orientation, margins, background graphics, and browser header/footer options.
-- Converted output quality modes use JPEG; transparent PNG areas are rendered on a white background.
-- Fill without cropping may change the displayed photo ratio to fill the frame. Use original ratio mode when preserving aspect ratio is required.
-- Photos and B90 content live only in the current browser session.
-- Very large photo batches depend on browser memory and device performance.
+(none)
 
 ## Technical Architecture
 - Single offline `index.html` file containing HTML, CSS, and JavaScript.

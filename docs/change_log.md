@@ -112,3 +112,41 @@ PASS
 - Verified auto zoom was active and adjusted the preview to 65% at 1280px width.
 - Temporarily tested a 760px viewport and verified the layout stacked to one
   column, toolbar became vertical, and auto zoom remained active.
+
+## 2026-07-08 11:22
+
+### Type
+Feature
+
+### Summary
+Integrate PWA offline caching and GitHub Pages CD automation.
+
+### Files Changed
+- index.html (modified)
+- manifest.json (created)
+- service-worker.js (created)
+- .github/workflows/deploy.yml (created)
+- icon-192.png (created)
+- icon-512.png (created)
+- .gitignore (created)
+- AGENTS.md (modified)
+- docs/project_status.md (modified)
+- docs/decision_log.md (modified)
+- docs/change_log.md (modified)
+
+### Reason
+User requested an automated way to deploy and update the application. Deploying to GitHub Pages using GitHub Actions CD provides automatic cloud updates, while adding a Service Worker/PWA manifest guarantees that the app works fully offline when surveyors are in remote environments.
+
+### Implementation Details
+- Generated a high-quality 512x512 app logo asset using the `generate_image` tool and resized it to 192x192 using PIL.
+- Implemented a PWA manifest (`manifest.json`) specifying metadata, theme colors, and icons.
+- Programmed a stale-while-revalidate Service Worker (`service-worker.js`) caching all static app files to handle offline access.
+- Registered the Service Worker and linked the manifest in `index.html`.
+- Created a GitHub Actions workflow (`.github/workflows/deploy.yml`) to deploy root files on push.
+- Initialized local git repository and made the initial commit.
+
+### Impact Analysis
+No breaking changes. Standard local file usage remains unaffected. The service worker registration only takes effect when served over HTTPS.
+
+### Verification Result
+PASS

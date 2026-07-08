@@ -21,13 +21,13 @@ Run once when "Project Facts" below is empty or missing:
 ## Project Facts (agent-maintained — keep under 15 lines)
 
 <!-- FILLED BY AGENT DURING BOOTSTRAP. Update whenever it drifts from reality. -->
-- Spec source: AGENTS.md itself (this repo IS the governance template; no external spec)
-- Stack: Markdown documentation only — no runnable code
+- Spec source: `專案功能.md` and `修正紀錄.md`
+- Stack: HTML/CSS/JS (Single-page offline tool, PWA enabled)
 - Build: N/A
 - Test: N/A
 - Lint / Format: N/A
-- Dev server: N/A
-- Key directories: `playbooks/` (reusable playbooks), `docs/` (status/change/decision logs + templates)
+- Dev server: N/A (Run locally by opening `index.html` or deployed to GitHub Pages)
+- Key directories: `playbooks/` (reusable playbooks), `docs/` (status/change/decision logs + templates), `.github/workflows/` (CI/CD)
 
 ## Startup (before any task)
 
