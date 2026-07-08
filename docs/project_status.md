@@ -33,6 +33,7 @@ the browser print/PDF workflow.
 - Added manifest configuration, service worker caching, and meta links to enable fully offline PWA operations (2026-07-08).
 - Set up local git repository and initialized GitHub Actions `.github/workflows/deploy.yml` deployment script (2026-07-08).
 - Implemented local version detection in `index.html` and created `啟動並更新.bat` and `update.ps1` for local folder auto-updates (2026-07-08).
+- Cleaned up the repository by removing redundant `ver/` (historical backups) and `scratch/` (temporary development files) directories (2026-07-08).
 - Added direct jump-to-position reordering: the photo order badge is now an editable
   number input; typing a target position and pressing Enter (or moving focus away)
   moves the photo straight to that position instead of stepping one slot at a time (2026-07-08).

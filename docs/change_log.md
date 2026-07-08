@@ -240,3 +240,34 @@ PASS
   9-photo max) and confirmed the photo clamped to the last position.
 - Set an order input to `0` and confirmed the photo clamped to the first position.
 - Confirmed no console errors during any of the above.
+
+## 2026-07-08 13:58
+
+### Type
+Refactor
+
+### Summary
+Clean up repository by removing non-essential files.
+
+### Files Changed
+- ver/1150626-1.html (deleted)
+- ver/1150626-2.html (deleted)
+- ver/1150626-3.html (deleted)
+- scratch/b90_utf8.txt (deleted)
+- scratch/test_syntax.js (deleted)
+- docs/project_status.md (modified)
+- docs/change_log.md (modified)
+
+### Reason
+User requested to delete non-essential files from the GitHub repository. Old manual HTML backup files under `ver/` are redundant now that Git version control is initialized, and temporary developer logs under `scratch/` are no longer needed.
+
+### Implementation Details
+- Staged and removed `ver/` and `scratch/` directories using `git rm -r`.
+- Committed and pushed deletions to the GitHub repository.
+
+### Impact Analysis
+No impact on application logic or deployment pipelines.
+
+### Verification Result
+PASS
+- Confirmed files are removed from the working tree and the remote GitHub repository is updated successfully.
