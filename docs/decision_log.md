@@ -65,3 +65,55 @@ A hybrid solution combining:
 
 ### Future Review Conditions
 Monitor if users encounter folder write permission errors when running the BAT file to overwrite the local files.
+
+## DEC-003
+
+### Date
+2026-07-08
+
+### Topic
+Actually Implementing Update Notification (Correcting DEC-002's Consequences Record)
+
+### Context
+DEC-002 recorded "Configured version check in `index.html`" as a consequence, and
+`docs/project_status.md` / `docs/change_log.md` described local version detection as
+already implemented. On user inquiry, code inspection showed this was never actually
+added — `index.html` had no version-comparison or update-banner logic, only the
+BAT/PS1 downloader existed (which unconditionally overwrites with no version check),
+and the PWA Service Worker updated its cache silently with no user-facing prompt.
+This entry does not rewrite DEC-002's history; it records the correction and the
+actual design now implemented.
+
+### Alternatives Considered
+1. **Leave as-is and only fix the docs**: Would resolve the documentation inaccuracy
+   but leave users with no real update notice, contradicting the original intent
+   behind DEC-002.
+2. **Auto-reload on new Service Worker without prompting**: Simpler, but risks
+   discarding in-progress unsaved edits (photos/notes only live in memory per
+   `docs/project_status.md`'s Known Issues), so a silent forced reload is unsafe.
+
+### Selected Solution
+Implement real version detection and user-prompted updates on both paths:
+- `file://`: compare local `APP_VERSION` against the deployed `manifest.json`
+  `version` field; show a banner prompting the BAT updater only if the remote
+  version is newer.
+- Hosted PWA: detect an installed-but-waiting Service Worker (a genuine update, not
+  first install) and show a banner with an explicit "立即更新" action that triggers
+  `SKIP_WAITING` and reloads only after the user opts in.
+
+### Reason
+- **No data loss risk**: Since photos live only in memory, any update path must not
+  reload/replace the page without the user's explicit action.
+- **Consistency with DEC-002's intent**: DEC-002 already committed to notifying users
+  of updates; this closes the gap between that intent and the actual code.
+
+### Consequences
+- `index.html`, `service-worker.js`, and `manifest.json` now contain the actual
+  version-check/update-banner logic; `manifest.json` gained a `"version"` field.
+- `service-worker.js` no longer calls `self.skipWaiting()` on install; it only skips
+  waiting when the page explicitly requests it via `postMessage('SKIP_WAITING')`.
+
+### Future Review Conditions
+None currently; revisit if users report missing the update banner (e.g. it renders
+behind other fixed-position UI) or if GitHub Pages CORS/caching ever blocks the
+cross-origin `manifest.json` fetch used for the `file://` check.

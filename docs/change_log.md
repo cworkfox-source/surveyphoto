@@ -297,3 +297,78 @@ No impact on application logic or deployment pipelines.
 ### Verification Result
 PASS
 - Confirmed file is removed from the working tree and the remote GitHub repository is updated successfully.
+
+## 2026-07-08 15:45
+
+### Type
+Fix
+
+### Summary
+Implement the update-detection/notification behavior that earlier changelog entries
+(2026-07-08 11:22, 13:35) had already described as done but was never actually added
+to `index.html`.
+
+### Files Changed
+- index.html (modified)
+- service-worker.js (modified)
+- manifest.json (modified)
+- docs/project_status.md (modified)
+- docs/change_log.md (modified)
+- 修正紀錄.md (modified)
+- 專案功能.md (modified)
+
+### Reason
+User asked whether the app currently auto-detects and notifies about new versions.
+Code inspection found `index.html` had no version-check or update-banner logic at
+all (only `啟動並更新.bat` / `update.ps1` existed, which unconditionally overwrite
+local files with no version comparison or prompt), and the Service Worker's
+stale-while-revalidate caching gave no on-update notice to the user — contradicting
+the existing "Local HTML execution update check" claim in `docs/project_status.md`
+and `docs/change_log.md`. Per AGENTS.md source-of-truth priority (code over docs),
+implemented the missing behavior for real instead of leaving the docs as-is.
+
+### Implementation Details
+- Added `APP_VERSION` ("1.9.0") and `REMOTE_BASE_URL` constants, plus
+  `compareVersions(a, b)` (numeric per-segment comparison, not lexicographic) in
+  `index.html`.
+- Added a fixed-position `#update-banner` (message + action button), hidden by
+  default via `.update-banner { display: none }` / `.show { display: flex }`, styled
+  with the existing `--warning` color token.
+- `checkFileProtocolVersion()`: runs only when `location.protocol === 'file:'`,
+  fetches `${REMOTE_BASE_URL}/manifest.json` with `cache: 'no-store'`, and shows the
+  banner (prompting the user to double-click `啟動並更新.bat`) only if the remote
+  `version` is strictly newer than `APP_VERSION`. Network/parse failures are caught
+  and silently ignored (offline use must not error).
+- `registerServiceWorker()`: on `updatefound`, watches the installing worker's
+  `statechange`; once it reaches `installed` while a controller already exists (i.e.
+  a real update, not first install), shows the banner with an "立即更新" button that
+  posts `SKIP_WAITING` to the waiting worker. A `controllerchange` listener reloads
+  the page once the new worker takes control.
+- `service-worker.js`: bumped `CACHE_NAME` to `surveyphoto-v1.9.0`, removed the
+  install-time `self.skipWaiting()` (the new worker must wait for the user's
+  explicit "立即更新" click, per DEC-002's future review note), and added a
+  `message` listener that calls `self.skipWaiting()` on receiving `'SKIP_WAITING'`.
+- `manifest.json`: added a `"version": "1.9.0"` field for the file:// check to read.
+
+### Impact Analysis
+- File:// users now see an actual "new version available" banner instead of silently
+  running a stale copy until they happen to re-run the BAT file.
+- PWA/GitHub Pages users now get an explicit in-app prompt to reload for a new
+  version, instead of the service worker updating silently in the background.
+- No change to `update.ps1` behavior (still unconditionally re-downloads on request).
+- Corrected the inaccurate "Implemented local version detection" claim in
+  `docs/project_status.md`'s Completed Features list.
+
+### Verification Result
+PASS
+- Loaded `http://127.0.0.1:8765/index.html` with Service Worker/caches cleared
+  between reloads; console showed successful registration with no errors.
+- Called `showUpdateBanner(...)` directly and confirmed the banner renders with the
+  given message and becomes hidden again after clicking the action button.
+- Verified `compareVersions('1.10.0','1.9.0') === 1` (numeric compare, not string
+  compare, so "1.10.0" correctly beats "1.9.0").
+- Fetched the live `https://cworkfox-source.github.io/surveyphoto/manifest.json`
+  from the page context and confirmed it currently has no `version` field, so
+  `checkFileProtocolVersion()` correctly no-ops until this change is deployed.
+- Called `postMessage('SKIP_WAITING')` on the active registration and confirmed no
+  error was thrown.

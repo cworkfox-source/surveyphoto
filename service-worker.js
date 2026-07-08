@@ -1,4 +1,4 @@
-const CACHE_NAME = 'surveyphoto-v1.6.0';
+const CACHE_NAME = 'surveyphoto-v1.9.0';
 const ASSETS = [
   './',
   './index.html',
@@ -11,8 +11,14 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(ASSETS);
-    }).then(() => self.skipWaiting())
+    })
   );
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (e) => {

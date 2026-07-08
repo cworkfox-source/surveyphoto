@@ -69,6 +69,43 @@
       border-radius: 999px;
     }
 
+    .update-banner {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background: var(--warning);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+    }
+
+    .update-banner.show {
+      display: flex;
+    }
+
+    .update-banner-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--warning);
+      border-radius: 6px;
+      padding: 5px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .update-banner-btn:hover {
+      background: #fff;
+    }
+
     .app-header {
       height: 64px;
       padding: 12px 24px;
@@ -1059,6 +1096,10 @@
   </style>
 </head>
 <body>
+  <div class="update-banner" id="update-banner" role="alert">
+    <span id="update-banner-text"></span>
+    <button class="update-banner-btn" type="button" id="update-banner-action"></button>
+  </div>
   <header class="app-header">
     <div class="brand">
       <div class="brand-mark">P</div>
@@ -1228,14 +1269,89 @@
   </div>
 
   <script>
-    // Register Service Worker for PWA離線執行
-    if ('serviceWorker' in navigator) {
+    const APP_VERSION = "1.9.0";
+    const REMOTE_BASE_URL = "https://cworkfox-source.github.io/surveyphoto";
+
+    function compareVersions(a, b) {
+      const pa = String(a).split(".").map((n) => parseInt(n, 10) || 0);
+      const pb = String(b).split(".").map((n) => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const diff = (pa[i] || 0) - (pb[i] || 0);
+        if (diff !== 0) return diff > 0 ? 1 : -1;
+      }
+      return 0;
+    }
+
+    function showUpdateBanner(message, actionLabel, onAction) {
+      const banner = document.getElementById('update-banner');
+      const text = document.getElementById('update-banner-text');
+      const action = document.getElementById('update-banner-action');
+      if (!banner || !text || !action) return;
+
+      text.textContent = message;
+      action.textContent = actionLabel;
+      action.onclick = onAction;
+      banner.classList.add('show');
+    }
+
+    // 本機 file:// 執行時，比對雲端 manifest.json 版本號，有新版才提示雙擊 BAT 更新
+    function checkFileProtocolVersion() {
+      if (location.protocol !== 'file:') return;
+
+      fetch(`${REMOTE_BASE_URL}/manifest.json?_=${Date.now()}`, { cache: 'no-store' })
+        .then((res) => res.ok ? res.json() : null)
+        .then((remoteManifest) => {
+          if (!remoteManifest || !remoteManifest.version) return;
+          if (compareVersions(remoteManifest.version, APP_VERSION) > 0) {
+            showUpdateBanner(
+              `發現新版本 v${remoteManifest.version}（目前 v${APP_VERSION}），請關閉本頁面並雙擊「啟動並更新.bat」更新。`,
+              '知道了',
+              () => document.getElementById('update-banner').classList.remove('show')
+            );
+          }
+        })
+        .catch(() => {
+          // 離線或無法連線時，靜默略過版本檢查
+        });
+    }
+
+    // 透過 http(s) 開啟（GitHub Pages PWA）時，偵測 Service Worker 是否有新版本可套用
+    function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./service-worker.js')
-          .then(reg => console.log('Service Worker 註冊成功。範圍:', reg.scope))
-          .catch(err => console.log('Service Worker 註冊失敗:', err));
+          .then((reg) => {
+            console.log('Service Worker 註冊成功。範圍:', reg.scope);
+
+            reg.addEventListener('updatefound', () => {
+              const newWorker = reg.installing;
+              if (!newWorker) return;
+
+              newWorker.addEventListener('statechange', () => {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  showUpdateBanner(
+                    '偵測到新版本，點擊即可重新整理套用更新。',
+                    '立即更新',
+                    () => newWorker.postMessage('SKIP_WAITING')
+                  );
+                }
+              });
+            });
+          })
+          .catch((err) => console.log('Service Worker 註冊失敗:', err));
+
+        let reloadedForUpdate = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (reloadedForUpdate) return;
+          reloadedForUpdate = true;
+          location.reload();
+        });
       });
     }
+
+    checkFileProtocolVersion();
+    registerServiceWorker();
 
     const state = {
       projectSettings: {

@@ -1,7 +1,7 @@
 # Project Overview
 
 ## Current Version
-1.8.0 (2026-07-08)
+1.9.0 (2026-07-08)
 
 ## Project Goals
 Provide a single-file, offline browser tool for arranging survey photos,
@@ -26,17 +26,26 @@ the browser print/PDF workflow.
 - Dynamic layout presets (A4/A3, portrait/landscape, 2/4/6 photos per page).
 - B90 survey data helper layout parser.
 - Automatic CD deployment to GitHub Pages via GitHub Actions.
-- Local HTML execution update check (alerts users of cloud updates when run via `file://`).
+- Local HTML execution update check: compares the local `APP_VERSION` against the
+  deployed `manifest.json` version on GitHub Pages when run via `file://`, and shows
+  a fixed top banner prompting the user to run the BAT updater if a newer version exists.
+- PWA in-browser update prompt: when served over http(s), detects an updated Service
+  Worker install and shows a banner with an "立即更新" button that activates the new
+  worker and reloads the page.
 - Windows batch updater launcher (`啟動並更新.bat` + `update.ps1` using native PowerShell).
 
 ## Completed Features
 - Added manifest configuration, service worker caching, and meta links to enable fully offline PWA operations (2026-07-08).
 - Set up local git repository and initialized GitHub Actions `.github/workflows/deploy.yml` deployment script (2026-07-08).
-- Implemented local version detection in `index.html` and created `啟動並更新.bat` and `update.ps1` for local folder auto-updates (2026-07-08).
+- Created `啟動並更新.bat` and `update.ps1` for local folder auto-updates (2026-07-08).
 - Cleaned up the repository by removing redundant `ver/` (historical backups) and `scratch/` (temporary development files) directories (2026-07-08).
 - Added direct jump-to-position reordering: the photo order badge is now an editable
   number input; typing a target position and pressing Enter (or moving focus away)
   moves the photo straight to that position instead of stepping one slot at a time (2026-07-08).
+- Implemented actual local (`file://`) version detection against the deployed
+  `manifest.json`, and a Service-Worker update-available banner for the hosted PWA;
+  the earlier changelog entries describing this as already done were inaccurate —
+  only the BAT/PS1 downloader existed in `index.html` until now (2026-07-08).
 
 ## Features In Development
 (none)
