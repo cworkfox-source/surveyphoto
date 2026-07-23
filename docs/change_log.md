@@ -1,117 +1,6 @@
 # Change Log (append-only)
 
-## 2026-07-06 00:00
-
-### Type
-Docs
-
-### Summary
-Initialized governance docs (project_status / change_log / decision_log) from
-`docs/templates.md`, and filled the "Project Facts" section of `AGENTS.md`.
-
-### Files Changed
-- docs/project_status.md (created)
-- docs/change_log.md (created)
-- docs/decision_log.md (created)
-- AGENTS.md (Project Facts filled)
-
-### Reason
-AGENTS.md Bootstrap / Startup procedure requires these files; they were missing.
-
-### Implementation Details
-Created from the templates in `docs/templates.md`, content derived from the
-actual repo contents (docs-only template repo, no build/test commands).
-
-### Impact Analysis
-Documentation only; no behavior change.
-
-### Verification Result
-PASS
-
-## 2026-07-06 00:10
-
-### Type
-Docs
-
-### Summary
-Packaging playbook now requires a clean venv to lock dependencies, so only
-necessary components are installed into the embeddable Python distribution.
-
-### Files Changed
-- playbooks/embeddable-python-packaging/PLAYBOOK.md
-  - Step 3 rewritten: create throwaway `venv_pack`, install only the direct
-    dependencies actually imported by the shipped source, `pip freeze` to
-    `requirements-embed.txt`, and install into `python_embed` exclusively via
-    `pip install -r requirements-embed.txt` (never by copying the dev venv or
-    global site-packages, never ad-hoc installs).
-  - Step 0 folder layout now includes `requirements-embed.txt`.
-- playbooks/embeddable-python-packaging/references/compatibility-check.md
-  - Step 1 now says to run the dependency/.pyd checks against `venv_pack`
-    instead of the day-to-day development venv.
-
-### Reason
-User request: packaging must go through a venv so only necessary components
-are bundled. Dev venvs and the global environment accumulate unused packages;
-copying them bloats the distribution.
-
-### Implementation Details
-See PLAYBOOK.md step 3 (sub-steps 3-1 to 3-4).
-
-### Impact Analysis
-Affects future packaging sessions in any repo using this playbook; no impact
-on already-shipped distributions.
-
-### Verification Result
-PASS (document review; no executable code in this repo)
-
-## 2026-07-08 11:15
-
-### Type
-Fix
-
-### Summary
-Photo fill mode no longer crops images, and the preview layout now adapts better
-to screen width with automatic preview zoom.
-
-### Files Changed
-- index.html
-- docs/project_status.md
-- docs/change_log.md
-- 修正紀錄.md
-- 專案功能.md
-
-### Reason
-User reported that photos should not be cropped when using fill mode and asked
-whether the page layout could adapt to screen resolution.
-
-### Implementation Details
-- Replaced the old crop-style fill behavior by mapping fill mode to CSS
-  `object-fit: fill` instead of `cover`.
-- Renamed the fill option label to `填滿不裁切`.
-- Added automatic preview zoom with a toggle button and resize handling.
-- Added responsive desktop grid sizing and moved the single-column breakpoint
-  to 1180px for narrower screens.
-- Corrected `docs/project_status.md` to describe the actual survey photo app
-  instead of the generic governance-template content.
-
-### Impact Analysis
-- Print preview and browser print/PDF output no longer crop photo edges in fill
-  mode.
-- Fill mode may change the displayed photo ratio to occupy the full frame.
-- Manual preview zoom remains available; moving the slider disables auto zoom
-  until the user clicks the auto button again.
-- Narrow screens stack the sidebar, editor, and preview vertically.
-
-### Verification Result
-PASS
-- Loaded `http://127.0.0.1:8765/index.html` through the in-app browser with no
-  console errors or warnings.
-- Loaded 6 mock photos and verified 2 preview pages with 6 preview images.
-- Switched to `填滿不裁切` and verified preview images use `object-fit: fill`,
-  not `cover`.
-- Verified auto zoom was active and adjusted the preview to 65% at 1280px width.
-- Temporarily tested a 760px viewport and verified the layout stacked to one
-  column, toolbar became vertical, and auto zoom remained active.
+> Older entries: docs/logs/ (archive, do not load at startup)
 
 ## 2026-07-08 11:22
 
@@ -549,3 +438,59 @@ PASS
   `.claude/launch.json` staged for deletion, and that the recreated local
   `.claude/launch.json` is ignored (not re-added).
 - Re-read `deploy.yml` for correct YAML structure (staging step + `_site` artifact).
+
+## 2026-07-13 10:47
+
+### Type
+Docs
+
+### Summary
+依 `@@MD規則` 主範本將本專案 AGENTS.md 治理規則由 v2.1 升級至 v3.0(新增 Project Profile/Scale
+欄位、Bootstrap 需求訪談步驟、Boundaries 段落、Completion 依 Scale 分級表);同步覆蓋
+CLAUDE.md、.antigravity_rules.md、docs/templates.md 為主範本最新版。
+
+### Files Changed
+- AGENTS.md(規則本文改為 v3.0;「Project Facts」區塊保留本專案原內容不變)
+- CLAUDE.md、.antigravity_rules.md(覆蓋為主範本最新版,內容為純指標,無實質差異)
+- docs/templates.md(覆蓋為主範本最新版)
+
+### Reason
+使用者要求將 `@@MD規則` 最新規則覆蓋到各專案;僅同步已採用 AGENTS.md 指標式架構的專案,
+本專案的 Project Facts、change_log/decision_log/project_status 等既有紀錄不變動。
+
+### Implementation Details
+規則本文全文替換自 `@@MD規則/AGENTS.md`(v3.0),Project Facts 區塊由舊版 AGENTS.md 原文保留移植。
+
+### Impact Analysis
+僅文件;不影響程式系統。v3.0 新增的 Project Profile → Scale 欄位尚未填寫,留待下次實際
+處理本專案時由 agent 依情況判斷填入。
+
+### Verification Result
+PASS(比對新版 AGENTS.md 內容與主範本一致,Project Facts 區塊逐字保留)
+
+## 2026-07-23 11:01
+
+### Type
+Docs
+
+### Summary
+Rotated 3 entries to docs/logs/change_log_2026.md per AGENTS.md rotation rule and created docs/spec.md.
+
+### Files Changed
+- docs/spec.md (created)
+- docs/logs/change_log_2026.md (created)
+- docs/change_log.md (rotated)
+
+### Reason
+Active change_log exceeded 400 lines (581 lines) and docs/spec.md was missing.
+
+### Implementation Details
+Created docs/spec.md from template and moved 3 oldest entries to docs/logs/change_log_2026.md.
+
+### Impact Analysis
+Docs only.
+
+### Verification Result
+PASS
+
+## 2026-07-23 11:08 | Feature | 案名旁邊新增字號下拉選單 (預設 115年山土測字第號 / 115年山建測字第號) 並自動輸入定位游標 | PASS

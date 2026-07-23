@@ -164,6 +164,7 @@
     }
 
     .field-inline input,
+    .field-inline select,
     .photo-field input,
     .photo-field textarea {
       border: 1px solid var(--border);
@@ -176,10 +177,16 @@
     }
 
     .field-inline input:focus,
+    .field-inline select:focus,
     .photo-field input:focus,
     .photo-field textarea:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .field-inline select {
+      cursor: pointer;
+      font-size: 13px;
     }
 
     #project-case-name {
@@ -1126,6 +1133,11 @@
     <div class="meta-form">
       <div class="field-inline">
         <label for="project-case-name">案名</label>
+        <select id="project-case-preset" title="快速帶入字號範本">
+          <option value="">快速帶入字號...</option>
+          <option value="115年山土測字第號">115年山土測字第號</option>
+          <option value="115年山建測字第號">115年山建測字第號</option>
+        </select>
         <input id="project-case-name" type="text" placeholder="請輸入案件名稱">
       </div>
       <div class="field-inline">
@@ -1305,7 +1317,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "1.12.0";
+    const APP_VERSION = "1.13.0";
     const REMOTE_BASE_URL = "https://cworkfox-source.github.io/surveyphoto";
 
     function compareVersions(a, b) {
@@ -1437,6 +1449,7 @@
       els.previewZoom = document.getElementById("preview-zoom");
       els.zoomLabel = document.getElementById("zoom-label");
       els.autoZoomBtn = document.getElementById("auto-zoom-btn");
+      els.projectCasePreset = document.getElementById("project-case-preset");
       els.projectCaseName = document.getElementById("project-case-name");
       els.projectDate = document.getElementById("project-date");
       els.guideModal = document.getElementById("guide-modal");
@@ -1488,6 +1501,19 @@
       });
 
       els.projectCaseName.addEventListener("input", updateMetaInfo);
+      els.projectCasePreset?.addEventListener("change", (event) => {
+        const val = event.target.value;
+        if (!val) return;
+        els.projectCaseName.value = val;
+        updateMetaInfo();
+        event.target.value = "";
+        els.projectCaseName.focus();
+        const numPos = val.indexOf("第");
+        if (numPos !== -1) {
+          const insertPos = numPos + 1;
+          els.projectCaseName.setSelectionRange(insertPos, insertPos);
+        }
+      });
       els.projectDate.addEventListener("change", updateMetaInfo);
       els.previewZoom.addEventListener("input", () => {
         setPreviewAutoZoom(false);
