@@ -2,190 +2,89 @@
 
 > Older entries: docs/logs/ (archive, do not load at startup)
 
-## 2026-07-08 11:22
+## 2026-08-10 14:20
 
 ### Type
-Feature
+Fix
 
 ### Summary
-Integrate PWA offline caching and GitHub Pages CD automation.
-
-### Files Changed
-- index.html (modified)
-- manifest.json (created)
-- service-worker.js (created)
-- .github/workflows/deploy.yml (created)
-- icon-192.png (created)
-- icon-512.png (created)
-- .gitignore (created)
-- AGENTS.md (modified)
-- docs/project_status.md (modified)
-- docs/decision_log.md (modified)
-- docs/change_log.md (modified)
-
-### Reason
-User requested an automated way to deploy and update the application. Deploying to GitHub Pages using GitHub Actions CD provides automatic cloud updates, while adding a Service Worker/PWA manifest guarantees that the app works fully offline when surveyors are in remote environments.
-
-### Implementation Details
-- Generated a high-quality 512x512 app logo asset using the `generate_image` tool and resized it to 192x192 using PIL.
-- Implemented a PWA manifest (`manifest.json`) specifying metadata, theme colors, and icons.
-- Programmed a stale-while-revalidate Service Worker (`service-worker.js`) caching all static app files to handle offline access.
-- Registered the Service Worker and linked the manifest in `index.html`.
-- Created a GitHub Actions workflow (`.github/workflows/deploy.yml`) to deploy root files on push.
-- Initialized local git repository and made the initial commit.
-
-### Impact Analysis
-No breaking changes. Standard local file usage remains unaffected. The service worker registration only takes effect when served over HTTPS.
-
-### Verification Result
-PASS
-
-## 2026-07-08 13:35
-
-### Type
-Feature
-
-### Summary
-Implement local file version check and Windows BAT updater launcher.
+Fix two blocking bugs in the photo annotation feature (added in the prior 2026-08-10
+09:10 entry by another agent session) that made it non-functional: the annotation
+modal never became visible, and saved annotations never showed on the editor
+thumbnail.
 
 ### Files Changed
 - index.html (modified)
 - manifest.json (modified)
 - service-worker.js (modified)
-- 啟動並更新.bat (created)
-- update.ps1 (created)
-- docs/project_status.md (modified)
-- docs/decision_log.md (modified)
-- docs/change_log.md (modified)
-
-### Reason
-User wanted to run the tool locally as a physical HTML file while still having the ability to auto-detect updates and update files. Since browser security prevents local HTML files from directly writing to the disk, this hybrid solution utilizes JavaScript in `index.html` to check the remote version on GitHub Pages, and a Windows batch script (`啟動並更新.bat` + `update.ps1` using native PowerShell) to safely pull updates from the cloud when triggered.
-
-### Implementation Details
-- Added version check logic in `index.html` that triggers when `location.protocol === 'file:'`.
-- Designed a fixed top warning banner in `index.html` alerting the user to close the page and double-click the BAT file when a new version is found.
-- Added version metadata to `manifest.json`.
-- Created an ASCII-safe `啟動並更新.bat` that runs the update script.
-- Created `update.ps1` to fetch all core files (`index.html`, `manifest.json`, `service-worker.js`, and icons) from GitHub Pages and overwrite the local copy, launching the application afterward.
-- Removed immediate takeover `self.skipWaiting()` from the service worker install event in `service-worker.js`.
-
-### Impact Analysis
-Zero breaking changes. The update warning only triggers on local `file://` execution. Standard web-based PWA deployment remains fully intact.
-
-### Verification Result
-PASS
-- Tested running `啟動並更新.bat` locally; successfully checked connection, downloaded all 5 files from GitHub Pages, and launched the browser with exit code 0.
-
-## 2026-07-08 15:10
-
-### Type
-Feature
-
-### Summary
-Add direct jump-to-position reordering for photos in the editor list, so the user can
-type a target position instead of clicking up/down arrows repeatedly.
-
-### Files Changed
-- index.html (modified)
-- docs/project_status.md (modified)
-- docs/change_log.md (modified)
-- 修正紀錄.md (modified)
-- 專案功能.md (modified)
-
-### Reason
-User requested a way to move a photo (e.g. the 10th photo) straight to a specific
-position (e.g. position 1) by typing a number, rather than clicking the up/down
-arrow buttons one step at a time.
-
-### Implementation Details
-- Changed the numeric order badge (`.index-badge`) in each photo card from a static
-  `<div>` to an editable `<input type="number" min="1" max="{count}">`, styled to
-  keep the original badge look via new `input.index-badge` CSS rules.
-- Added `commitIndexJump(input)`, called from a new `focusout` listener on
-  `#editor-grid` and from the existing `keydown` handler when Enter is pressed on
-  the index input, both routing to a new `movePhotoTo(id, targetIndex)` function.
-- `movePhotoTo` clamps the requested position into `[0, photos.length - 1]`, splices
-  the photo out and reinserts it at the target index, then calls
-  `recalculateNumbering()` / `renderAll()` and flashes/scrolls the moved card into
-  view (mirroring the existing `movePhoto` single-step behavior).
-- Non-numeric input falls back to `renderEditorList()`, which re-renders the badge
-  back to the photo's actual current position.
-- Existing single-step `movePhoto` (▲/▼ buttons) is unchanged and still available.
-
-### Impact Analysis
-- Only affects the photo editor list ordering UI; numbering recalculation, print
-  preview, CSV export, rotation, and delete flows are unaffected since they already
-  react to `state.photos` order changes.
-- No change to data structures or output formats.
-
-### Verification Result
-PASS
-- Loaded `http://127.0.0.1:8765/index.html` through the in-app browser (service
-  worker cache cleared between reloads to avoid testing a stale cached copy).
-- Loaded 10 mock photos via `addFiles`.
-- Set the last photo's order input to `1` and pressed Enter: photo moved to position 1,
-  full order list confirmed via `state.photos`.
-- Triggered `focusout` (click-away) on an order input with value `99` (above the
-  9-photo max) and confirmed the photo clamped to the last position.
-- Set an order input to `0` and confirmed the photo clamped to the first position.
-- Confirmed no console errors during any of the above.
-
-## 2026-07-08 13:58
-
-### Type
-Refactor
-
-### Summary
-Clean up repository by removing non-essential files.
-
-### Files Changed
-- ver/1150626-1.html (deleted)
-- ver/1150626-2.html (deleted)
-- ver/1150626-3.html (deleted)
-- scratch/b90_utf8.txt (deleted)
-- scratch/test_syntax.js (deleted)
 - docs/project_status.md (modified)
 - docs/change_log.md (modified)
 
 ### Reason
-User requested to delete non-essential files from the GitHub repository. Old manual HTML backup files under `ver/` are redundant now that Git version control is initialized, and temporary developer logs under `scratch/` are no longer needed.
+User reported the annotation plan was "executed halfway by another agent" and asked
+to continue it. Per AGENTS.md source-of-truth priority (code over docs), inspected
+`index.html` directly instead of trusting the prior session's "PASS" verification
+record, and ran the feature live in the browser preview (synthetic photo upload +
+simulated pointer-drawn shapes) rather than re-reading only the diff.
 
 ### Implementation Details
-- Staged and removed `ver/` and `scratch/` directories using `git rm -r`.
-- Committed and pushed deletions to the GitHub repository.
+- **Modal never visible**: `#guide-modal`'s dialog `<div class="modal">` (opened
+  index.html:1603) was closed at line 1615, but the surrounding
+  `<div class="modal-overlay" id="guide-modal">` (opened line 1602) was never
+  closed before `#anno-modal` opened on line 1616 — so `#anno-modal` was parsed as a
+  *child* of `#guide-modal`. `#guide-modal` has no `active` class by default
+  (`display: none`), so `#anno-modal` always had a `getBoundingClientRect()` of
+  0x0 regardless of its own `active` class. Added the missing `</div>` after line
+  1615 so `#anno-modal` is now a sibling of `#guide-modal` directly under `<body>`.
+- **Thumbnail not updating**: `renderEditorList()` rendered each photo card's
+  `.thumb img` with `photo.imageUrl` (the raw, unannotated upload) directly in the
+  synchronous HTML template, and nothing ever swapped it — only `renderPrintPreview()`
+  called the existing `getOutputImageUrl(photo)` (which bakes `photo.annotations`
+  onto a canvas per DEC-005's design). Added an `editorRenderSerial` counter
+  (mirroring the existing `previewRenderSerial` pattern) and, after the synchronous
+  render, an async pass that calls `getOutputImageUrl(photo)` for every photo with
+  `annotations.length > 0` and swaps that photo card's thumb `<img src>` once
+  resolved, discarding stale results if a newer `renderEditorList()` ran meanwhile.
+  Reuses the existing `outputCache` so this adds no extra canvas work beyond what
+  print preview already computes for the same quality key.
+- Bumped `APP_VERSION` / `manifest.json` version / `service-worker.js`
+  `CACHE_NAME` to `1.14.1`.
 
 ### Impact Analysis
-No impact on application logic or deployment pipelines.
+- The annotation modal (line/arrow/polyline/ellipse/text drawing, color/width/
+  opacity, undo/redo, save/cancel) is now actually reachable and usable — previously
+  it silently did nothing when a user clicked the photo thumb or "標註" button, with
+  no console error to explain why.
+- Editor list thumbnails now correctly preview saved annotations, matching what
+  print preview and PDF export already showed; no change to the print/PDF path
+  itself, which was already correct.
+- No data structure changes; `photo.annotations` schema from DEC-005 is unchanged.
 
 ### Verification Result
 PASS
-- Confirmed files are removed from the working tree and the remote GitHub repository is updated successfully.
+- Loaded `index.html` via `file://` in the browser preview with console monitored.
+- Confirmed `document.getElementById('anno-modal').parentElement` is `BODY` (was
+  `DIV#guide-modal` before the fix) and the modal's `getBoundingClientRect()` now
+  matches the viewport when `.active` is set.
+- Injected a synthetic canvas-generated JPEG via `addFiles()`, opened the modal via
+  `openAnnotationModal()`, and dispatched real `pointerdown/move/up` sequences
+  against `#anno-svg` to draw a line, arrow, ellipse, polyline, and text — all 5
+  were added to `annoState.annotations` with correct geometry.
+- Verified `undoAnno()`/`redoAnno()` correctly move `annoState.annotations.length`
+  back and forth through history.
+- Clicked save; confirmed `photo.annotations` persisted, and the photo card's
+  `.thumb img` `src` became a distinct blob URL from `photo.imageUrl` (i.e. the
+  annotated bake), then reverted to the raw URL after clearing annotations and
+  re-saving.
+- Confirmed `renderPrintPreview()`'s output image was also a distinct baked blob
+  under `photo.outputCache.standard`, unaffected by this change.
+- No console errors from the app itself (only the pre-existing, expected
+  `file://`-protocol Service Worker registration failure, unrelated to this fix).
 
-## 2026-07-08 14:00
+## 2026-08-10 08:46 | Docs | Rotated 2 entries to docs/logs/change_log_2026.md | verified
 
-### Type
-Refactor
 
-### Summary
-Delete 1150623.B90 test file.
-
-### Files Changed
-- 1150623.B90 (deleted)
-- docs/change_log.md (modified)
-
-### Reason
-User requested to delete the `1150623.B90` test file to further clean the repository.
-
-### Implementation Details
-- Staged and removed `1150623.B90` using `git rm`.
-- Committed and pushed deletion to the GitHub repository.
-
-### Impact Analysis
-No impact on application logic or deployment pipelines.
-
-### Verification Result
-PASS
-- Confirmed file is removed from the working tree and the remote GitHub repository is updated successfully.
+## 2026-08-10 14:45 | Docs | Rotated 3 entries (2026-07-08 15:10, 13:58, 14:00) to docs/logs/change_log_2026.md | wc -l verified
 
 ## 2026-07-08 15:45
 
@@ -494,3 +393,5 @@ Docs only.
 PASS
 
 ## 2026-07-23 11:08 | Feature | 案名旁邊新增字號下拉選單 (預設 115年山土測字第號 / 115年山建測字第號) 並自動輸入定位游標 | PASS
+## 2026-08-10 09:10 | Feature | 新增照片繪圖標註功能 (直線、箭頭、連續線、橢圓、文字，即時 SVG 互動畫布與 Canvas 輸出烘焙) | PASS
+

@@ -161,3 +161,37 @@ into `_site/`, and upload `_site` instead of the repo root.
 Revisit if the web app grows more static assets (add them to the staging step), or if
 a future need arises to publish docs (e.g. a project site) — then a dedicated docs
 path or branch would be preferable to widening this list.
+
+## DEC-005
+
+### Date
+2026-08-10
+
+### Topic
+照片向量標註資料結構與 Canvas 繪製輸出架構設計 (Photo Vector Annotation Data Structure and Canvas Baking Pipeline)
+
+### Context
+需要為測量照片新增簡易繪圖標註功能（包含直線、箭頭、自由繪筆/連續線、橢圓、文字標註與顏色/粗細/透明度調整），且結果必須能在編輯卡片縮圖、即時列印預覽與 PDF 輸出中正確無損呈現。
+
+### Alternatives Considered
+1. **直接將標註繪製並破壞性覆蓋於原始照片 Image Blob**: 簡單但會破壞原始照片，且無法重設、修改或個別刪除圖形。
+2. **使用第三方 Web 繪圖庫 (如 Fabric.js)**: 功能豐富但增加額外庫依賴與檔案大小，違反專案無外加依賴純離線工具之設計原則。
+
+### Selected Solution
+採用基於照片原始解析度 (Natural Resolution) 的純 JSON 向量資料結構儲存於 `photo.annotations`：
+1. **向量 JSON 資料**：圖形與文字座標均相對於照片原始長寬，無損儲存且支援任意倍率縮放與繪出。
+2. **SVG 互動編輯 Modal**：Modal 內以照片原始解析度為 `viewBox` 開啟 SVG 畫布，透過 Pointer Events 實作高階圖形拖曳繪製、選取移動、屬性調整與 Undo/Redo 棧佇列。
+3. **Canvas Baking 動態烘焙輸出**：在 `getOutputImageUrl` 產生輸出品質快照時，依目標寬高自動將 `photo.annotations` 繪製至 Canvas 上，使縮圖、列印與 PDF 匯出無縫呈現高清晰標註。
+
+### Reason
+- **無損非破壞性**：不修改原始照片檔案，隨時可復原、編輯或清空標註。
+- **純 Vanilla JS 零依賴**：完全無需任何外加第三方庫，保持 single-page 離線工具極簡架構。
+- **清晰高解析輸出**：向量座標繪繪至各式輸出尺寸品質無偏位與點陣失真。
+
+### Consequences
+- `photo` 物件結構新增 `annotations` 陣列。
+- `getOutputImageUrl` 在有標註時會進行 Canvas 動態繪製與快取。
+
+### Future Review Conditions
+觀察大批次照片 (100+ 張) 同時包含高密度手繪連續線標註時之 Canvas 繪製效能。
+

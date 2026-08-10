@@ -1,7 +1,7 @@
 # Project Overview
 
 ## Current Version
-1.13.0 (2026-07-23)
+1.14.1 (2026-08-10)
 
 ## Project Goals
 Provide a single-file, offline browser tool for arranging survey photos,
@@ -10,6 +10,8 @@ the browser print/PDF workflow.
 
 ## Core Features
 - Batch import JPG, PNG, and WebP photos.
+- Photo drawing & annotation tool: interactive SVG drawing modal for drawing lines, arrows, polylines, ellipses, and text with custom color, stroke width, and opacity controls, plus undo/redo history.
+- Vector annotations are automatically baked onto output images for live preview, print, and PDF export.
 - Drag-and-drop photo import with page-navigation prevention.
 - Case name and survey date metadata for page headers and footers.
 - Automatic point numbering from a base point number, with manual override and reset.
@@ -38,6 +40,11 @@ the browser print/PDF workflow.
 - Windows batch updater launcher (`啟動並更新.bat` + `update.ps1` using native PowerShell).
 
 ## Completed Features
+- Fixed two blocking bugs left from the half-finished photo annotation feature: a
+  missing closing `</div>` had nested `#anno-modal` inside the hidden `#guide-modal`,
+  making the annotation modal permanently invisible; and the editor list thumbnail
+  used the raw photo image instead of the annotation-baked output, so saved
+  annotations never appeared on the photo card (2026-08-10).
 - Added manifest configuration, service worker caching, and meta links to enable fully offline PWA operations (2026-07-08).
 - Set up local git repository and initialized GitHub Actions `.github/workflows/deploy.yml` deployment script (2026-07-08).
 - Created `啟動並更新.bat` and `update.ps1` for local folder auto-updates (2026-07-08).

@@ -1118,6 +1118,305 @@
         overflow: hidden !important;
       }
     }
+
+    /* Annotation Modal Styles */
+    .anno-modal-dialog {
+      width: min(1180px, 96vw);
+      height: min(92vh, 920px);
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .anno-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .anno-header-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .anno-header-title h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .anno-photo-info {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .anno-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .anno-btn {
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .anno-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .anno-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .anno-btn-danger {
+      color: #dc2626;
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .anno-btn-danger:hover:not(:disabled) {
+      background: #fee2e2;
+      border-color: #f87171;
+    }
+
+    .anno-btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .anno-btn-icon:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .anno-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .anno-tool-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .anno-tool-btn {
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: #475569;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .anno-tool-btn:hover {
+      color: #0f172a;
+    }
+
+    .anno-tool-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .anno-toolbar-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+    }
+
+    .anno-color-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .anno-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .anno-palette {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .anno-color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      padding: 0;
+    }
+
+    .anno-color-swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .anno-color-swatch.active {
+      border-color: #0f172a;
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
+    }
+
+    #anno-color-picker {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: none;
+    }
+
+    .anno-prop-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .anno-prop-group label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .anno-prop-group input[type="range"] {
+      width: 80px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .anno-prop-group input[type="text"] {
+      padding: 4px 8px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 130px;
+    }
+
+    .anno-text-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .anno-workspace {
+      flex: 1;
+      position: relative;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      padding: 16px;
+    }
+
+    .anno-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      max-height: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    #anno-img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(92vh - 200px);
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    #anno-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      overflow: visible;
+    }
+
+    .anno-modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .anno-footer-tip {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .anno-footer-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .anno-count-badge {
+      background: #2563eb;
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-left: 2px;
+    }
   </style>
 </head>
 <body>
@@ -1316,8 +1615,96 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="anno-modal">
+    <div class="anno-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="anno-modal-title">
+      <div class="anno-modal-header">
+        <div class="anno-header-title">
+          <h2 id="anno-modal-title">照片繪圖與標註</h2>
+          <span class="anno-photo-info" id="anno-photo-info"></span>
+        </div>
+        <div class="anno-header-actions">
+          <button class="anno-btn" type="button" id="anno-undo-btn" title="復原上一步 (Ctrl+Z)">↶ 復原</button>
+          <button class="anno-btn" type="button" id="anno-redo-btn" title="重做下一步 (Ctrl+Y)">↷ 重做</button>
+          <button class="anno-btn anno-btn-danger" type="button" id="anno-delete-btn" title="刪除選取的標註圖形">🗑️ 刪除選取</button>
+          <button class="anno-btn anno-btn-danger" type="button" id="anno-clear-btn" title="清空照片上的所有標註">⚠️ 清空標註</button>
+          <button class="anno-btn-icon" type="button" id="anno-close-btn" aria-label="關閉">&times;</button>
+        </div>
+      </div>
+
+      <div class="anno-toolbar">
+        <div class="anno-tool-group">
+          <button class="anno-tool-btn active" type="button" data-tool="select" title="選取與調整已畫好的圖形">🖐️ 選取</button>
+          <button class="anno-tool-btn" type="button" data-tool="line" title="畫單直線條">➖ 直線</button>
+          <button class="anno-tool-btn" type="button" data-tool="arrow" title="畫箭頭">➔ 箭頭</button>
+          <button class="anno-tool-btn" type="button" data-tool="polyline" title="自由手繪連續線">✏️ 連續線</button>
+          <button class="anno-tool-btn" type="button" data-tool="ellipse" title="畫圓形或橢圓">⭕ 橢圓</button>
+          <button class="anno-tool-btn" type="button" data-tool="text" title="新增文字標註">💬 文字</button>
+        </div>
+
+        <div class="anno-toolbar-divider"></div>
+
+        <div class="anno-color-group">
+          <span class="anno-group-label">基本色調</span>
+          <div class="anno-palette">
+            <button class="anno-color-swatch active" type="button" data-color="#ef4444" style="background:#ef4444" title="紅色"></button>
+            <button class="anno-color-swatch" type="button" data-color="#f59e0b" style="background:#f59e0b" title="黃色"></button>
+            <button class="anno-color-swatch" type="button" data-color="#10b981" style="background:#10b981" title="綠色"></button>
+            <button class="anno-color-swatch" type="button" data-color="#3b82f6" style="background:#3b82f6" title="藍色"></button>
+            <button class="anno-color-swatch" type="button" data-color="#ffffff" style="background:#ffffff; border: 1px solid #ccc" title="白色"></button>
+            <button class="anno-color-swatch" type="button" data-color="#000000" style="background:#000000" title="黑色"></button>
+            <button class="anno-color-swatch" type="button" data-color="#f97316" style="background:#f97316" title="橘色"></button>
+            <button class="anno-color-swatch" type="button" data-color="#8b5cf6" style="background:#8b5cf6" title="紫色"></button>
+            <input type="color" id="anno-color-picker" value="#ef4444" title="自訂色彩">
+          </div>
+        </div>
+
+        <div class="anno-toolbar-divider"></div>
+
+        <div class="anno-prop-group">
+          <label for="anno-width-range">線條粗細 <span id="anno-width-val">4px</span></label>
+          <input type="range" id="anno-width-range" min="1" max="30" value="4">
+        </div>
+
+        <div class="anno-prop-group">
+          <label for="anno-opacity-range">透明度 <span id="anno-opacity-val">100%</span></label>
+          <input type="range" id="anno-opacity-range" min="10" max="100" value="100">
+        </div>
+
+        <div class="anno-text-group" id="anno-text-group" style="display: none;">
+          <div class="anno-toolbar-divider"></div>
+          <div class="anno-prop-group">
+            <label for="anno-text-input">文字</label>
+            <input type="text" id="anno-text-input" placeholder="輸入文字內容..." value="標註">
+          </div>
+          <div class="anno-prop-group">
+            <label for="anno-fontsize-range">大小 <span id="anno-fontsize-val">28px</span></label>
+            <input type="range" id="anno-fontsize-range" min="12" max="96" value="28">
+          </div>
+        </div>
+      </div>
+
+      <div class="anno-workspace">
+        <div class="anno-stage" id="anno-stage">
+          <img id="anno-img" alt="標註照片">
+          <svg id="anno-svg" xmlns="http://www.w3.org/2000/svg">
+            <g id="anno-shapes-group"></g>
+            <g id="anno-temp-group"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="anno-modal-footer">
+        <div class="anno-footer-tip">💡 提示：點擊工具後在照片上拖曳繪製；點擊「選取」可點按已畫圖形調整屬性或移動位置。</div>
+        <div class="anno-footer-btns">
+          <button class="btn secondary" type="button" id="anno-cancel-btn">取消</button>
+          <button class="btn primary" type="button" id="anno-save-btn">儲存標註</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const APP_VERSION = "1.13.0";
+    const APP_VERSION = "1.14.1";
     const REMOTE_BASE_URL = "https://cworkfox-source.github.io/surveyphoto";
 
     function compareVersions(a, b) {
@@ -1419,6 +1806,7 @@
 
     let suppressRender = false;
     let previewRenderSerial = 0;
+    let editorRenderSerial = 0;
     let previewAutoZoom = true;
     let resizeObserver = null;
 
@@ -1459,6 +1847,28 @@
       els.batchStartPoint = document.getElementById("batch-start-point");
       els.batchPerPoint = document.getElementById("batch-per-point");
       els.batchApplyBtn = document.getElementById("batch-apply-btn");
+      els.annoModal = document.getElementById("anno-modal");
+      els.annoPhotoInfo = document.getElementById("anno-photo-info");
+      els.annoImg = document.getElementById("anno-img");
+      els.annoSvg = document.getElementById("anno-svg");
+      els.annoShapesGroup = document.getElementById("anno-shapes-group");
+      els.annoTempGroup = document.getElementById("anno-temp-group");
+      els.annoUndoBtn = document.getElementById("anno-undo-btn");
+      els.annoRedoBtn = document.getElementById("anno-redo-btn");
+      els.annoDeleteBtn = document.getElementById("anno-delete-btn");
+      els.annoClearBtn = document.getElementById("anno-clear-btn");
+      els.annoCloseBtn = document.getElementById("anno-close-btn");
+      els.annoCancelBtn = document.getElementById("anno-cancel-btn");
+      els.annoSaveBtn = document.getElementById("anno-save-btn");
+      els.annoColorPicker = document.getElementById("anno-color-picker");
+      els.annoWidthRange = document.getElementById("anno-width-range");
+      els.annoWidthVal = document.getElementById("anno-width-val");
+      els.annoOpacityRange = document.getElementById("anno-opacity-range");
+      els.annoOpacityVal = document.getElementById("anno-opacity-val");
+      els.annoTextGroup = document.getElementById("anno-text-group");
+      els.annoTextInput = document.getElementById("anno-text-input");
+      els.annoFontsizeRange = document.getElementById("anno-fontsize-range");
+      els.annoFontsizeVal = document.getElementById("anno-fontsize-val");
     }
 
     function bindEvents() {
@@ -1616,6 +2026,720 @@
           els.previewDesk.classList.remove("dragging");
         });
       });
+
+      // 照片標註工具列與 Modal 事件
+      document.querySelectorAll(".anno-tool-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setAnnoTool(btn.dataset.tool));
+      });
+
+      document.querySelectorAll(".anno-color-swatch").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          annoState.color = btn.dataset.color;
+          syncAnnoControlsUI();
+          updateSelectedAnnoProp("color", annoState.color);
+        });
+      });
+
+      els.annoColorPicker.addEventListener("input", (e) => {
+        annoState.color = e.target.value;
+        syncAnnoControlsUI();
+        updateSelectedAnnoProp("color", annoState.color);
+      });
+
+      els.annoWidthRange.addEventListener("input", (e) => {
+        annoState.strokeWidth = parseInt(e.target.value, 10) || 1;
+        syncAnnoControlsUI();
+        updateSelectedAnnoProp("strokeWidth", annoState.strokeWidth);
+      });
+
+      els.annoOpacityRange.addEventListener("input", (e) => {
+        annoState.opacity = (parseInt(e.target.value, 10) || 100) / 100;
+        syncAnnoControlsUI();
+        updateSelectedAnnoProp("opacity", annoState.opacity);
+      });
+
+      els.annoTextInput.addEventListener("input", (e) => {
+        annoState.text = e.target.value;
+        updateSelectedAnnoProp("text", annoState.text);
+      });
+
+      els.annoFontsizeRange.addEventListener("input", (e) => {
+        annoState.fontSize = parseInt(e.target.value, 10) || 28;
+        els.annoFontsizeVal.textContent = `${annoState.fontSize}px`;
+        updateSelectedAnnoProp("fontSize", annoState.fontSize);
+      });
+
+      els.annoUndoBtn.addEventListener("click", undoAnno);
+      els.annoRedoBtn.addEventListener("click", redoAnno);
+
+      els.annoDeleteBtn.addEventListener("click", () => {
+        if (annoState.selectedIndex >= 0) {
+          annoState.annotations.splice(annoState.selectedIndex, 1);
+          annoState.selectedIndex = -1;
+          pushAnnoHistory();
+          renderAnnoSvgShapes();
+        }
+      });
+
+      els.annoClearBtn.addEventListener("click", () => {
+        if (annoState.annotations.length === 0) return;
+        if (confirm("確定要清空這張照片上的所有標註圖形與文字嗎？")) {
+          annoState.annotations = [];
+          annoState.selectedIndex = -1;
+          pushAnnoHistory();
+          renderAnnoSvgShapes();
+        }
+      });
+
+      els.annoCloseBtn.addEventListener("click", closeAnnotationModal);
+      els.annoCancelBtn.addEventListener("click", closeAnnotationModal);
+
+      els.annoSaveBtn.addEventListener("click", () => {
+        if (!annoState.photo) return;
+        annoState.photo.annotations = JSON.parse(JSON.stringify(annoState.annotations));
+        revokeOutputCache(annoState.photo);
+        renderAll();
+        closeAnnotationModal();
+      });
+
+      initAnnoSvgPointerEvents();
+
+      // Modal 快捷鍵事件
+      document.addEventListener("keydown", (e) => {
+        if (!els.annoModal.classList.contains("active")) return;
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+          if (e.key === "Escape") closeAnnotationModal();
+          return;
+        }
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          if (e.shiftKey) redoAnno();
+          else undoAnno();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+          e.preventDefault();
+          redoAnno();
+        } else if (e.key === "Delete" || e.key === "Backspace") {
+          if (annoState.selectedIndex >= 0) {
+            e.preventDefault();
+            annoState.annotations.splice(annoState.selectedIndex, 1);
+            annoState.selectedIndex = -1;
+            pushAnnoHistory();
+            renderAnnoSvgShapes();
+          }
+        } else if (e.key === "Escape") {
+          closeAnnotationModal();
+        }
+      });
+    }
+
+    // ==========================================
+    //  照片繪圖與標註引擎 (Annotation Engine)
+    // ==========================================
+    const annoState = {
+      photo: null,
+      naturalWidth: 0,
+      naturalHeight: 0,
+      activeTool: "select",
+      color: "#ef4444",
+      strokeWidth: 4,
+      opacity: 1.0,
+      text: "標註",
+      fontSize: 28,
+      annotations: [],
+      selectedIndex: -1,
+      history: [],
+      historyIndex: -1,
+      isDrawing: false,
+      drawStartPoint: null,
+      currentShape: null,
+      isDraggingShape: false,
+      dragOffset: null
+    };
+
+    function setAnnoTool(tool) {
+      annoState.activeTool = tool;
+      document.querySelectorAll(".anno-tool-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tool === tool);
+      });
+
+      if (tool === "text") {
+        els.annoTextGroup.style.display = "flex";
+      } else {
+        els.annoTextGroup.style.display = "none";
+      }
+
+      if (tool !== "select") {
+        annoState.selectedIndex = -1;
+        renderAnnoSvgShapes();
+      }
+    }
+
+    function syncAnnoControlsUI() {
+      document.querySelectorAll(".anno-color-swatch").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.color.toLowerCase() === annoState.color.toLowerCase());
+      });
+      els.annoColorPicker.value = annoState.color;
+
+      els.annoWidthRange.value = annoState.strokeWidth;
+      els.annoWidthVal.textContent = `${annoState.strokeWidth}px`;
+
+      els.annoOpacityRange.value = Math.round(annoState.opacity * 100);
+      els.annoOpacityVal.textContent = `${Math.round(annoState.opacity * 100)}%`;
+
+      els.annoTextInput.value = annoState.text;
+      els.annoFontsizeRange.value = annoState.fontSize;
+      els.annoFontsizeVal.textContent = `${annoState.fontSize}px`;
+
+      els.annoUndoBtn.disabled = annoState.historyIndex <= 0;
+      els.annoRedoBtn.disabled = annoState.historyIndex >= annoState.history.length - 1;
+
+      els.annoDeleteBtn.disabled = annoState.selectedIndex < 0;
+    }
+
+    function pushAnnoHistory() {
+      const snap = JSON.stringify(annoState.annotations);
+      if (annoState.historyIndex >= 0 && annoState.history[annoState.historyIndex] === snap) {
+        return;
+      }
+      annoState.history = annoState.history.slice(0, annoState.historyIndex + 1);
+      annoState.history.push(snap);
+      if (annoState.history.length > 50) annoState.history.shift();
+      annoState.historyIndex = annoState.history.length - 1;
+      syncAnnoControlsUI();
+    }
+
+    function undoAnno() {
+      if (annoState.historyIndex > 0) {
+        annoState.historyIndex--;
+        annoState.annotations = JSON.parse(annoState.history[annoState.historyIndex]);
+        annoState.selectedIndex = -1;
+        renderAnnoSvgShapes();
+        syncAnnoControlsUI();
+      }
+    }
+
+    function redoAnno() {
+      if (annoState.historyIndex < annoState.history.length - 1) {
+        annoState.historyIndex++;
+        annoState.annotations = JSON.parse(annoState.history[annoState.historyIndex]);
+        annoState.selectedIndex = -1;
+        renderAnnoSvgShapes();
+        syncAnnoControlsUI();
+      }
+    }
+
+    function updateSelectedAnnoProp(propKey, value) {
+      if (annoState.selectedIndex >= 0 && annoState.selectedIndex < annoState.annotations.length) {
+        const item = annoState.annotations[annoState.selectedIndex];
+        item[propKey] = value;
+        renderAnnoSvgShapes();
+        pushAnnoHistory();
+      }
+    }
+
+    function openAnnotationModal(id) {
+      const photo = state.photos.find((p) => p.id === id);
+      if (!photo) return;
+
+      annoState.photo = photo;
+      els.annoPhotoInfo.textContent = `${photo.displayNo || photo.originalName}`;
+
+      const img = new Image();
+      img.onload = () => {
+        annoState.naturalWidth = img.naturalWidth || 1000;
+        annoState.naturalHeight = img.naturalHeight || 1000;
+
+        els.annoImg.src = photo.imageUrl;
+        els.annoImg.style.transform = `rotate(${photo.rotation}deg)`;
+
+        els.annoSvg.setAttribute("viewBox", `0 0 ${annoState.naturalWidth} ${annoState.naturalHeight}`);
+
+        annoState.annotations = JSON.parse(JSON.stringify(photo.annotations || []));
+        annoState.history = [JSON.stringify(annoState.annotations)];
+        annoState.historyIndex = 0;
+        annoState.selectedIndex = -1;
+        annoState.isDrawing = false;
+        annoState.currentShape = null;
+
+        setAnnoTool("select");
+        renderAnnoSvgShapes();
+        syncAnnoControlsUI();
+
+        els.annoModal.classList.add("active");
+      };
+      img.src = photo.imageUrl;
+    }
+
+    function closeAnnotationModal() {
+      els.annoModal.classList.remove("active");
+      annoState.photo = null;
+      annoState.annotations = [];
+      els.annoShapesGroup.innerHTML = "";
+      els.annoTempGroup.innerHTML = "";
+    }
+
+    function getSvgPoint(e) {
+      const rect = els.annoSvg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { x: 0, y: 0 };
+
+      const rawX = (e.clientX - rect.left) / rect.width;
+      const rawY = (e.clientY - rect.top) / rect.height;
+
+      const x = Math.round(Math.max(0, Math.min(annoState.naturalWidth, rawX * annoState.naturalWidth)));
+      const y = Math.round(Math.max(0, Math.min(annoState.naturalHeight, rawY * annoState.naturalHeight)));
+      return { x, y };
+    }
+
+    function initAnnoSvgPointerEvents() {
+      els.annoSvg.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        const pt = getSvgPoint(e);
+
+        if (annoState.activeTool === "select") {
+          const clickedIndex = findAnnotationAtPoint(pt);
+          annoState.selectedIndex = clickedIndex;
+          if (clickedIndex >= 0) {
+            const shape = annoState.annotations[clickedIndex];
+            annoState.color = shape.color || annoState.color;
+            annoState.strokeWidth = shape.strokeWidth || annoState.strokeWidth;
+            annoState.opacity = shape.opacity !== undefined ? shape.opacity : annoState.opacity;
+            if (shape.type === "text") {
+              annoState.text = shape.text || annoState.text;
+              annoState.fontSize = shape.fontSize || annoState.fontSize;
+              els.annoTextGroup.style.display = "flex";
+            } else {
+              els.annoTextGroup.style.display = "none";
+            }
+            syncAnnoControlsUI();
+
+            annoState.isDraggingShape = true;
+            annoState.dragOffset = { x: pt.x, y: pt.y };
+            els.annoSvg.setPointerCapture(e.pointerId);
+          } else {
+            syncAnnoControlsUI();
+          }
+          renderAnnoSvgShapes();
+          return;
+        }
+
+        if (annoState.activeTool === "text") {
+          const newText = {
+            type: "text",
+            x: pt.x,
+            y: pt.y,
+            text: annoState.text || "標註",
+            fontSize: annoState.fontSize,
+            color: annoState.color,
+            opacity: annoState.opacity
+          };
+          annoState.annotations.push(newText);
+          annoState.selectedIndex = annoState.annotations.length - 1;
+          pushAnnoHistory();
+          renderAnnoSvgShapes();
+          return;
+        }
+
+        annoState.isDrawing = true;
+        annoState.drawStartPoint = pt;
+        els.annoSvg.setPointerCapture(e.pointerId);
+
+        if (annoState.activeTool === "line") {
+          annoState.currentShape = {
+            type: "line",
+            x1: pt.x,
+            y1: pt.y,
+            x2: pt.x,
+            y2: pt.y,
+            color: annoState.color,
+            strokeWidth: annoState.strokeWidth,
+            opacity: annoState.opacity
+          };
+        } else if (annoState.activeTool === "arrow") {
+          annoState.currentShape = {
+            type: "arrow",
+            x1: pt.x,
+            y1: pt.y,
+            x2: pt.x,
+            y2: pt.y,
+            color: annoState.color,
+            strokeWidth: annoState.strokeWidth,
+            opacity: annoState.opacity
+          };
+        } else if (annoState.activeTool === "polyline") {
+          annoState.currentShape = {
+            type: "polyline",
+            points: [{ x: pt.x, y: pt.y }],
+            color: annoState.color,
+            strokeWidth: annoState.strokeWidth,
+            opacity: annoState.opacity
+          };
+        } else if (annoState.activeTool === "ellipse") {
+          annoState.currentShape = {
+            type: "ellipse",
+            cx: pt.x,
+            cy: pt.y,
+            rx: 0,
+            ry: 0,
+            color: annoState.color,
+            strokeWidth: annoState.strokeWidth,
+            opacity: annoState.opacity
+          };
+        }
+      });
+
+      els.annoSvg.addEventListener("pointermove", (e) => {
+        const pt = getSvgPoint(e);
+
+        if (annoState.isDraggingShape && annoState.selectedIndex >= 0) {
+          const dx = pt.x - annoState.dragOffset.x;
+          const dy = pt.y - annoState.dragOffset.y;
+          annoState.dragOffset = { x: pt.x, y: pt.y };
+
+          const shape = annoState.annotations[annoState.selectedIndex];
+          moveAnnotationShape(shape, dx, dy);
+          renderAnnoSvgShapes();
+          return;
+        }
+
+        if (!annoState.isDrawing || !annoState.currentShape) return;
+
+        if (annoState.activeTool === "line" || annoState.activeTool === "arrow") {
+          annoState.currentShape.x2 = pt.x;
+          annoState.currentShape.y2 = pt.y;
+        } else if (annoState.activeTool === "polyline") {
+          const pts = annoState.currentShape.points;
+          const lastPt = pts[pts.length - 1];
+          if (Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) > 2) {
+            pts.push({ x: pt.x, y: pt.y });
+          }
+        } else if (annoState.activeTool === "ellipse") {
+          const p0 = annoState.drawStartPoint;
+          annoState.currentShape.cx = Math.round((p0.x + pt.x) / 2);
+          annoState.currentShape.cy = Math.round((p0.y + pt.y) / 2);
+          annoState.currentShape.rx = Math.round(Math.abs(pt.x - p0.x) / 2);
+          annoState.currentShape.ry = Math.round(Math.abs(pt.y - p0.y) / 2);
+        }
+
+        renderTempShape(annoState.currentShape);
+      });
+
+      const handlePointerUp = () => {
+        if (annoState.isDraggingShape) {
+          annoState.isDraggingShape = false;
+          pushAnnoHistory();
+          return;
+        }
+
+        if (annoState.isDrawing && annoState.currentShape) {
+          annoState.isDrawing = false;
+          els.annoTempGroup.innerHTML = "";
+
+          let valid = true;
+          if (annoState.currentShape.type === "line" || annoState.currentShape.type === "arrow") {
+            if (Math.hypot(annoState.currentShape.x2 - annoState.currentShape.x1, annoState.currentShape.y2 - annoState.currentShape.y1) < 4) valid = false;
+          } else if (annoState.currentShape.type === "ellipse") {
+            if (annoState.currentShape.rx < 2 && annoState.currentShape.ry < 2) valid = false;
+          } else if (annoState.currentShape.type === "polyline") {
+            if (annoState.currentShape.points.length < 2) valid = false;
+          }
+
+          if (valid) {
+            annoState.annotations.push(annoState.currentShape);
+            annoState.selectedIndex = annoState.annotations.length - 1;
+            pushAnnoHistory();
+          }
+
+          annoState.currentShape = null;
+          renderAnnoSvgShapes();
+        }
+      };
+
+      els.annoSvg.addEventListener("pointerup", handlePointerUp);
+      els.annoSvg.addEventListener("pointercancel", handlePointerUp);
+    }
+
+    function moveAnnotationShape(shape, dx, dy) {
+      if (shape.type === "line" || shape.type === "arrow") {
+        shape.x1 += dx;
+        shape.y1 += dy;
+        shape.x2 += dx;
+        shape.y2 += dy;
+      } else if (shape.type === "ellipse") {
+        shape.cx += dx;
+        shape.cy += dy;
+      } else if (shape.type === "text") {
+        shape.x += dx;
+        shape.y += dy;
+      } else if (shape.type === "polyline") {
+        shape.points.forEach((p) => {
+          p.x += dx;
+          p.y += dy;
+        });
+      }
+    }
+
+    function findAnnotationAtPoint(pt) {
+      for (let i = annoState.annotations.length - 1; i >= 0; i--) {
+        const item = annoState.annotations[i];
+        if (hitTestAnnotation(item, pt)) return i;
+      }
+      return -1;
+    }
+
+    function hitTestAnnotation(ann, pt) {
+      const tol = Math.max(12, (ann.strokeWidth || 4) + 6);
+      if (ann.type === "line" || ann.type === "arrow") {
+        return distToSegment(pt, { x: ann.x1, y: ann.y1 }, { x: ann.x2, y: ann.y2 }) <= tol;
+      }
+      if (ann.type === "ellipse") {
+        const dx = (pt.x - ann.cx) / Math.max(1, ann.rx);
+        const dy = (pt.y - ann.cy) / Math.max(1, ann.ry);
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        return Math.abs(dist - 1.0) * Math.min(ann.rx, ann.ry) <= tol || dist <= 1.0;
+      }
+      if (ann.type === "text") {
+        const fontSize = ann.fontSize || 28;
+        const textLen = (ann.text || "").length * fontSize * 0.6;
+        return pt.x >= ann.x - tol && pt.x <= ann.x + textLen + tol && pt.y >= ann.y - tol && pt.y <= ann.y + fontSize + tol;
+      }
+      if (ann.type === "polyline") {
+        for (let i = 0; i < ann.points.length - 1; i++) {
+          if (distToSegment(pt, ann.points[i], ann.points[i + 1]) <= tol) return true;
+        }
+      }
+      return false;
+    }
+
+    function distToSegment(p, v, w) {
+      const l2 = (v.x - w.x) ** 2 + (v.y - w.y) ** 2;
+      if (l2 === 0) return Math.hypot(p.x - v.x, p.y - v.y);
+      let t = ((p.x - v.x) * (w.x - v.x) + (p.y - v.y) * (w.y - v.y)) / l2;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(p.x - (v.x + t * (w.x - v.x)), p.y - (v.y + t * (w.y - v.y)));
+    }
+
+    function renderAnnoSvgShapes() {
+      els.annoShapesGroup.innerHTML = "";
+      els.annoTempGroup.innerHTML = "";
+
+      annoState.annotations.forEach((ann, index) => {
+        const isSelected = index === annoState.selectedIndex;
+        const el = createSvgElementForShape(ann, isSelected);
+        els.annoShapesGroup.appendChild(el);
+      });
+    }
+
+    function renderTempShape(ann) {
+      els.annoTempGroup.innerHTML = "";
+      if (ann) {
+        const el = createSvgElementForShape(ann, false);
+        els.annoTempGroup.appendChild(el);
+      }
+    }
+
+    function createSvgElementForShape(ann, isSelected) {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      const opacity = ann.opacity !== undefined ? ann.opacity : 1.0;
+
+      if (ann.type === "line") {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", ann.x1);
+        line.setAttribute("y1", ann.y1);
+        line.setAttribute("x2", ann.x2);
+        line.setAttribute("y2", ann.y2);
+        line.setAttribute("stroke", ann.color);
+        line.setAttribute("stroke-width", ann.strokeWidth);
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("opacity", opacity);
+        g.appendChild(line);
+
+        if (isSelected) {
+          const selLine = line.cloneNode(true);
+          selLine.setAttribute("stroke", "#3b82f6");
+          selLine.setAttribute("stroke-width", ann.strokeWidth + 4);
+          selLine.setAttribute("stroke-dasharray", "6 4");
+          selLine.setAttribute("opacity", "0.6");
+          g.insertBefore(selLine, line);
+        }
+      } else if (ann.type === "arrow") {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", ann.x1);
+        line.setAttribute("y1", ann.y1);
+        line.setAttribute("x2", ann.x2);
+        line.setAttribute("y2", ann.y2);
+        line.setAttribute("stroke", ann.color);
+        line.setAttribute("stroke-width", ann.strokeWidth);
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("opacity", opacity);
+        g.appendChild(line);
+
+        const angle = Math.atan2(ann.y2 - ann.y1, ann.x2 - ann.x1);
+        const headLen = Math.max(12, ann.strokeWidth * 3.5);
+        const x3 = ann.x2 - headLen * Math.cos(angle - Math.PI / 6);
+        const y3 = ann.y2 - headLen * Math.sin(angle - Math.PI / 6);
+        const x4 = ann.x2 - headLen * Math.cos(angle + Math.PI / 6);
+        const y4 = ann.y2 - headLen * Math.sin(angle + Math.PI / 6);
+
+        const head = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        head.setAttribute("points", `${ann.x2},${ann.y2} ${x3},${y3} ${x4},${y4}`);
+        head.setAttribute("fill", ann.color);
+        head.setAttribute("opacity", opacity);
+        g.appendChild(head);
+
+        if (isSelected) {
+          const selLine = line.cloneNode(true);
+          selLine.setAttribute("stroke", "#3b82f6");
+          selLine.setAttribute("stroke-width", ann.strokeWidth + 4);
+          selLine.setAttribute("stroke-dasharray", "6 4");
+          selLine.setAttribute("opacity", "0.6");
+          g.insertBefore(selLine, line);
+        }
+      } else if (ann.type === "polyline") {
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        const ptsStr = ann.points.map((p) => `${p.x},${p.y}`).join(" ");
+        poly.setAttribute("points", ptsStr);
+        poly.setAttribute("fill", "none");
+        poly.setAttribute("stroke", ann.color);
+        poly.setAttribute("stroke-width", ann.strokeWidth);
+        poly.setAttribute("stroke-linecap", "round");
+        poly.setAttribute("stroke-linejoin", "round");
+        poly.setAttribute("opacity", opacity);
+        g.appendChild(poly);
+
+        if (isSelected) {
+          const selPoly = poly.cloneNode(true);
+          selPoly.setAttribute("stroke", "#3b82f6");
+          selPoly.setAttribute("stroke-width", ann.strokeWidth + 4);
+          selPoly.setAttribute("stroke-dasharray", "6 4");
+          selPoly.setAttribute("opacity", "0.6");
+          g.insertBefore(selPoly, poly);
+        }
+      } else if (ann.type === "ellipse") {
+        const ell = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+        ell.setAttribute("cx", ann.cx);
+        ell.setAttribute("cy", ann.cy);
+        ell.setAttribute("rx", ann.rx);
+        ell.setAttribute("ry", ann.ry);
+        ell.setAttribute("fill", "none");
+        ell.setAttribute("stroke", ann.color);
+        ell.setAttribute("stroke-width", ann.strokeWidth);
+        ell.setAttribute("opacity", opacity);
+        g.appendChild(ell);
+
+        if (isSelected) {
+          const selEll = ell.cloneNode(true);
+          selEll.setAttribute("stroke", "#3b82f6");
+          selEll.setAttribute("stroke-width", ann.strokeWidth + 4);
+          selEll.setAttribute("stroke-dasharray", "6 4");
+          selEll.setAttribute("opacity", "0.6");
+          g.insertBefore(selEll, ell);
+        }
+      } else if (ann.type === "text") {
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", ann.x);
+        txt.setAttribute("y", ann.y);
+        txt.setAttribute("fill", ann.color);
+        txt.setAttribute("font-size", ann.fontSize || 28);
+        txt.setAttribute("font-weight", "bold");
+        txt.setAttribute("font-family", "sans-serif");
+        txt.setAttribute("dominant-baseline", "hanging");
+        txt.setAttribute("opacity", opacity);
+        txt.textContent = ann.text || "";
+        g.appendChild(txt);
+
+        if (isSelected) {
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          const textLen = (ann.text || "").length * (ann.fontSize || 28) * 0.6;
+          rect.setAttribute("x", ann.x - 4);
+          rect.setAttribute("y", ann.y - 4);
+          rect.setAttribute("width", textLen + 8);
+          rect.setAttribute("height", (ann.fontSize || 28) + 8);
+          rect.setAttribute("fill", "none");
+          rect.setAttribute("stroke", "#3b82f6");
+          rect.setAttribute("stroke-width", "2");
+          rect.setAttribute("stroke-dasharray", "4 4");
+          g.insertBefore(rect, txt);
+        }
+      }
+
+      return g;
+    }
+
+    function drawAnnotationsToCanvas(ctx, annotations, targetWidth, targetHeight, naturalWidth, naturalHeight) {
+      if (!Array.isArray(annotations) || annotations.length === 0) return;
+
+      const sx = targetWidth / (naturalWidth || 1);
+      const sy = targetHeight / (naturalHeight || 1);
+      const sAvg = (sx + sy) / 2;
+
+      ctx.save();
+
+      annotations.forEach((ann) => {
+        const opacity = ann.opacity !== undefined ? ann.opacity : 1.0;
+        ctx.globalAlpha = opacity;
+        ctx.strokeStyle = ann.color || "#ef4444";
+        ctx.fillStyle = ann.color || "#ef4444";
+        ctx.lineWidth = Math.max(1, (ann.strokeWidth || 4) * sAvg);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        if (ann.type === "line") {
+          ctx.beginPath();
+          ctx.moveTo(ann.x1 * sx, ann.y1 * sy);
+          ctx.lineTo(ann.x2 * sx, ann.y2 * sy);
+          ctx.stroke();
+        } else if (ann.type === "arrow") {
+          ctx.beginPath();
+          ctx.moveTo(ann.x1 * sx, ann.y1 * sy);
+          ctx.lineTo(ann.x2 * sx, ann.y2 * sy);
+          ctx.stroke();
+
+          const angle = Math.atan2((ann.y2 - ann.y1) * sy, (ann.x2 - ann.x1) * sx);
+          const headLen = Math.max(10 * sAvg, ann.strokeWidth * 3.5 * sAvg);
+          const x2 = ann.x2 * sx;
+          const y2 = ann.y2 * sy;
+          const x3 = x2 - headLen * Math.cos(angle - Math.PI / 6);
+          const y3 = y2 - headLen * Math.sin(angle - Math.PI / 6);
+          const x4 = x2 - headLen * Math.cos(angle + Math.PI / 6);
+          const y4 = y2 - headLen * Math.sin(angle + Math.PI / 6);
+
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x3, y3);
+          ctx.lineTo(x4, y4);
+          ctx.closePath();
+          ctx.fill();
+        } else if (ann.type === "polyline") {
+          if (ann.points && ann.points.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(ann.points[0].x * sx, ann.points[0].y * sy);
+            for (let i = 1; i < ann.points.length; i++) {
+              ctx.lineTo(ann.points[i].x * sx, ann.points[i].y * sy);
+            }
+            ctx.stroke();
+          }
+        } else if (ann.type === "ellipse") {
+          ctx.beginPath();
+          ctx.ellipse(
+            ann.cx * sx,
+            ann.cy * sy,
+            Math.max(1, ann.rx * sx),
+            Math.max(1, ann.ry * sy),
+            0,
+            0,
+            2 * Math.PI
+          );
+          ctx.stroke();
+        } else if (ann.type === "text") {
+          const fontSize = Math.max(10, Math.round((ann.fontSize || 28) * sAvg));
+          ctx.font = `bold ${fontSize}px "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif`;
+          ctx.textBaseline = "top";
+          ctx.fillText(ann.text || "", ann.x * sx, ann.y * sy);
+        }
+      });
+
+      ctx.restore();
     }
 
     function addFiles(fileList) {
@@ -1636,6 +2760,7 @@
           note: "",
           rotation: 0,
           isOverride: false,
+          annotations: [],
           outputCache: {}
         });
         added = true;
@@ -1696,6 +2821,7 @@
 
       els.editorGrid.innerHTML = state.photos.map((photo, index) => {
         const sizeKB = Math.max(1, Math.round(photo.file.size / 1024));
+        const annoCount = photo.annotations ? photo.annotations.length : 0;
         return `
           <article class="photo-card" data-id="${photo.id}">
             <div class="sort-col">
@@ -1703,7 +2829,7 @@
               <input class="index-badge" type="number" min="1" max="${state.photos.length}" step="1" value="${index + 1}" data-action="jump-index" title="輸入數字後按 Enter 直接跳到該張位置">
               <button class="sort-btn" type="button" data-action="move-down" ${index === state.photos.length - 1 ? "disabled" : ""} title="向下移">▼</button>
             </div>
-            <div class="thumb">
+            <div class="thumb" data-action="annotate" title="點擊編輯照片標註與繪圖" style="cursor: pointer;">
               <img src="${photo.imageUrl}" alt="${escapeAttr(photo.originalName)}" style="transform: rotate(${photo.rotation}deg)">
             </div>
             <div class="photo-form">
@@ -1721,6 +2847,10 @@
               </div>
             </div>
             <div class="photo-actions">
+              <button class="icon-btn annotate-btn" type="button" data-action="annotate" title="照片繪圖與標註">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                標註 ${annoCount > 0 ? `<span class="anno-count-badge">${annoCount}</span>` : ""}
+              </button>
               <button class="icon-btn rotate-btn" type="button" data-action="rotate" title="旋轉 90 度">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z"/></svg>
                 旋轉
@@ -1733,18 +2863,35 @@
           </article>
         `;
       }).join("");
+
+      const renderId = ++editorRenderSerial;
+      state.photos.forEach((photo) => {
+        if (!photo.annotations || photo.annotations.length === 0) return;
+        getOutputImageUrl(photo).then((url) => {
+          if (renderId !== editorRenderSerial) return;
+          const img = els.editorGrid.querySelector(`.photo-card[data-id="${photo.id}"] .thumb img`);
+          if (img) img.src = url;
+        });
+      });
     }
 
     function handleEditorClick(event) {
-      const button = event.target.closest("button[data-action]");
-      if (!button) return;
-
-      const card = button.closest(".photo-card");
+      const card = event.target.closest(".photo-card");
       const id = card?.dataset.id;
       if (!id) return;
 
+      const thumb = event.target.closest(".thumb");
+      if (thumb) {
+        openAnnotationModal(id);
+        return;
+      }
+
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+
       if (button.dataset.action === "move-up") movePhoto(id, -1);
       if (button.dataset.action === "move-down") movePhoto(id, 1);
+      if (button.dataset.action === "annotate") openAnnotationModal(id);
       if (button.dataset.action === "rotate") rotatePhoto(id);
       if (button.dataset.action === "delete") deletePhoto(id);
     }
@@ -2200,7 +3347,9 @@
       const profile = Object.prototype.hasOwnProperty.call(outputQualityProfiles, qualityKey)
         ? outputQualityProfiles[qualityKey]
         : outputQualityProfiles.standard;
-      if (!profile) return photo.imageUrl;
+      const hasAnnotations = Array.isArray(photo.annotations) && photo.annotations.length > 0;
+
+      if (!profile && !hasAnnotations) return photo.imageUrl;
 
       photo.outputCache ||= {};
       if (photo.outputCache[qualityKey]) return photo.outputCache[qualityKey];
@@ -2211,7 +3360,9 @@
         const sourceHeight = img.naturalHeight || img.height;
         if (!sourceWidth || !sourceHeight) return photo.imageUrl;
 
-        const scale = Math.min(1, profile.maxEdge / Math.max(sourceWidth, sourceHeight));
+        const maxEdge = profile ? profile.maxEdge : Math.max(sourceWidth, sourceHeight);
+        const jpegQuality = profile ? profile.jpegQuality : 0.92;
+        const scale = Math.min(1, maxEdge / Math.max(sourceWidth, sourceHeight));
         const width = Math.max(1, Math.round(sourceWidth * scale));
         const height = Math.max(1, Math.round(sourceHeight * scale));
         const canvas = document.createElement("canvas");
@@ -2223,12 +3374,16 @@
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
 
-        const blob = await canvasToBlob(canvas, "image/jpeg", profile.jpegQuality);
+        if (hasAnnotations) {
+          drawAnnotationsToCanvas(ctx, photo.annotations, width, height, sourceWidth, sourceHeight);
+        }
+
+        const blob = await canvasToBlob(canvas, "image/jpeg", jpegQuality);
         const url = URL.createObjectURL(blob);
         photo.outputCache[qualityKey] = url;
         return url;
       } catch (error) {
-        console.warn("輸出品質轉換失敗，改用原始照片。", error);
+        console.warn("輸出品質/標註轉換失敗，改用原始照片。", error);
         return photo.imageUrl;
       }
     }
