@@ -195,3 +195,36 @@ path or branch would be preferable to widening this list.
 ### Future Review Conditions
 觀察大批次照片 (100+ 張) 同時包含高密度手繪連續線標註時之 Canvas 繪製效能。
 
+## DEC-006
+
+### Date
+2026-08-12
+
+### Topic
+照片旋轉座標映射與 SVG 畫布對齊校正 (Photo Annotation Coordinate & Rotation Transform Refactor)
+
+### Context
+在已旋轉（如 90°、180°、270°）的照片上進行標註繪製時，舊實作中 SVG 畫布未同步旋轉且 viewBox 與 Stage 外框未 100% 精準對齊，導致儲存後標註圖元與旋轉輸出圖片產生二次旋轉偏移或補白落差。
+
+### Alternatives Considered
+1. **直接將標註座標在寫入時轉為旋轉後空間**: 複雜且當使用者再次點擊「旋轉照片」按鈕時，需全面重新換算歷史所有已儲存標註圖元座標。
+2. **SVG 畫布 transform 逆矩陣映射 + Unrotated 像素空間統一儲存**: 保持 `photo.annotations` 永久儲存為照片原始未旋轉空間 `(x, y)` 座標。Modal 中 SVG viewBox 依旋轉後的視覺寬高開立，並以 `<g transform="...">` 自動進行矩陣旋轉顯示；`getSvgPoint` 透過逆矩陣還原至原始像素空間。
+
+### Selected Solution
+選擇 Option 2。
+- Modal 視窗內以 `.anno-stage` 之 `aspect-ratio` 與 `preserveAspectRatio="none"` 確保 SVG 與圖片 1:1 無補白覆蓋。
+- SVG 內部增加 `<g id="anno-rot-group">` 容器，套用對應角度之 `rotate(deg) translate(...)` Transform，並於 `getSvgPoint()` 以逆矩陣反推回未旋轉原始座標。
+- Canvas Baking 保持在未旋轉像素空間繪製標註，最終由 CSS / 列印旋轉統一驅動。
+
+### Reason
+- **單一事實來源**: `photo.annotations` 永遠為照片原始空間座標，照片任意旋轉都不需要改動已有標註資料。
+- **繪與看 100% 一致**: 使用者在 Modal 視窗畫在哪裡，儲存後在縮圖、預覽與列印輸出中即完全精準重合。
+
+### Consequences
+- 修復標註圖元儲存後位置偏移與二次旋轉問題。
+- 升級版本號至 1.14.2。
+
+### Future Review Conditions
+無。
+
+

@@ -1,7 +1,7 @@
 # Project Overview
 
 ## Current Version
-1.14.1 (2026-08-10)
+1.14.2 (2026-08-12)
 
 ## Project Goals
 Provide a single-file, offline browser tool for arranging survey photos,

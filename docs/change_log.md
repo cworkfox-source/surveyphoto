@@ -2,6 +2,39 @@
 
 > Older entries: docs/logs/ (archive, do not load at startup)
 
+## 2026-08-12 14:00
+
+### Type
+Fix
+
+### Summary
+修復照片標註在已旋轉照片上繪製或儲存後圖元位置偏移的問題（旋轉矩陣變換校正與 SVG Viewport 比率精準對齊）。
+
+### Files Changed
+- index.html (modified)
+- manifest.json (modified)
+- service-worker.js (modified)
+- docs/project_status.md (modified)
+- docs/decision_log.md (modified)
+- docs/change_log.md (modified)
+- 修正紀錄.md (modified)
+
+### Reason
+使用者反映使用 `1150812圖片` 資料夾照片時，標註線段或箭頭圖形畫上去並儲存後，圖元位置會發生偏移。經排查為舊版標註 Modal 視窗底圖旋轉時 SVG 畫布未做 Transform 矩陣變換（導致二次旋轉偏移），以及 DOM 容器與 SVG viewBox 長寬比未 100% 擬合產生補白點擊偏差。
+
+### Implementation Details
+- 新增 `g#anno-rot-group` 容器，在 `openAnnotationModal()` 中依 `photo.rotation`（90°/180°/270°）自動套用 SVG 矩陣變換；並由 `updateAnnoStageSize()` 動態計算 `.anno-stage` 於 Modal 工作區 `.anno-workspace` 內之像素高寬比，解決 `.anno-stage` 塌陷為 0x0 導致黑色畫面的問題，並確保 SVG 與圖片 1:1 無縫疊加。
+- `getSvgPoint()` 改為將點擊座標轉至當前視圖 `(vx, vy)` 後，透過旋轉逆矩陣計算精準推回原始未旋轉圖片空間 `(x, y)` 座標儲存。
+- 將箭頭（arrow）線段之 `stroke-linecap` 設為 `"butt"`，防止圓帽突出箭頭頂端，並統一 SVG 與 Canvas 之 `headLen` 計算邏輯。
+- 版本號升級至 `1.14.2`。
+
+### Impact Analysis
+- 解決已旋轉照片在繪圖標註儲存後產生的二次旋轉與位移問題。
+- 繪製時點擊位置與儲存後在縮圖、即時預覽與列印/PDF 輸出上的標註位置 100% 重合對齊。
+
+### Verification Result
+PASS
+
 ## 2026-08-10 14:20
 
 ### Type

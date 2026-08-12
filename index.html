@@ -1364,17 +1364,16 @@
 
     .anno-stage {
       position: relative;
-      display: inline-block;
-      max-width: 100%;
-      max-height: 100%;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      background: #000;
     }
 
     #anno-img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(92vh - 200px);
-      object-fit: contain;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      object-fit: fill;
       pointer-events: none;
     }
 
@@ -1683,12 +1682,14 @@
         </div>
       </div>
 
-      <div class="anno-workspace">
+      <div class="anno-workspace" id="anno-workspace">
         <div class="anno-stage" id="anno-stage">
           <img id="anno-img" alt="標註照片">
           <svg id="anno-svg" xmlns="http://www.w3.org/2000/svg">
-            <g id="anno-shapes-group"></g>
-            <g id="anno-temp-group"></g>
+            <g id="anno-rot-group">
+              <g id="anno-shapes-group"></g>
+              <g id="anno-temp-group"></g>
+            </g>
           </svg>
         </div>
       </div>
@@ -1704,7 +1705,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "1.14.1";
+    const APP_VERSION = "1.14.2";
     const REMOTE_BASE_URL = "https://cworkfox-source.github.io/surveyphoto";
 
     function compareVersions(a, b) {
@@ -1849,8 +1850,11 @@
       els.batchApplyBtn = document.getElementById("batch-apply-btn");
       els.annoModal = document.getElementById("anno-modal");
       els.annoPhotoInfo = document.getElementById("anno-photo-info");
+      els.annoWorkspace = document.getElementById("anno-workspace");
+      els.annoStage = document.getElementById("anno-stage");
       els.annoImg = document.getElementById("anno-img");
       els.annoSvg = document.getElementById("anno-svg");
+      els.annoRotGroup = document.getElementById("anno-rot-group");
       els.annoShapesGroup = document.getElementById("anno-shapes-group");
       els.annoTempGroup = document.getElementById("anno-temp-group");
       els.annoUndoBtn = document.getElementById("anno-undo-btn");
@@ -2131,6 +2135,12 @@
           closeAnnotationModal();
         }
       });
+
+      window.addEventListener("resize", () => {
+        if (els.annoModal && els.annoModal.classList.contains("active")) {
+          updateAnnoStageSize();
+        }
+      });
     }
 
     // ==========================================
@@ -2238,6 +2248,27 @@
       }
     }
 
+    function updateAnnoStageSize() {
+      if (!annoState.photo || !els.annoWorkspace || !els.annoStage) return;
+      const rotation = annoState.photo.rotation || 0;
+      const isRotated90or270 = rotation === 90 || rotation === 270;
+      const dispWidth = isRotated90or270 ? annoState.naturalHeight : annoState.naturalWidth;
+      const dispHeight = isRotated90or270 ? annoState.naturalWidth : annoState.naturalHeight;
+
+      if (!dispWidth || !dispHeight) return;
+
+      const rect = els.annoWorkspace.getBoundingClientRect();
+      const maxW = Math.max(100, rect.width - 32);
+      const maxH = Math.max(100, rect.height - 32);
+
+      const scale = Math.min(maxW / dispWidth, maxH / dispHeight);
+      const stageW = Math.max(1, Math.round(dispWidth * scale));
+      const stageH = Math.max(1, Math.round(dispHeight * scale));
+
+      els.annoStage.style.width = `${stageW}px`;
+      els.annoStage.style.height = `${stageH}px`;
+    }
+
     function openAnnotationModal(id) {
       const photo = state.photos.find((p) => p.id === id);
       if (!photo) return;
@@ -2250,10 +2281,32 @@
         annoState.naturalWidth = img.naturalWidth || 1000;
         annoState.naturalHeight = img.naturalHeight || 1000;
 
-        els.annoImg.src = photo.imageUrl;
-        els.annoImg.style.transform = `rotate(${photo.rotation}deg)`;
+        const rotation = photo.rotation || 0;
+        const isRotated90or270 = rotation === 90 || rotation === 270;
+        const dispWidth = isRotated90or270 ? annoState.naturalHeight : annoState.naturalWidth;
+        const dispHeight = isRotated90or270 ? annoState.naturalWidth : annoState.naturalHeight;
 
-        els.annoSvg.setAttribute("viewBox", `0 0 ${annoState.naturalWidth} ${annoState.naturalHeight}`);
+        els.annoStage.style.aspectRatio = `${dispWidth} / ${dispHeight}`;
+
+        els.annoImg.src = photo.imageUrl;
+        if (isRotated90or270) {
+          els.annoImg.style.width = `${(annoState.naturalWidth / annoState.naturalHeight) * 100}%`;
+          els.annoImg.style.height = `${(annoState.naturalHeight / annoState.naturalWidth) * 100}%`;
+          els.annoImg.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+        } else {
+          els.annoImg.style.width = "100%";
+          els.annoImg.style.height = "100%";
+          els.annoImg.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
+        }
+
+        els.annoSvg.setAttribute("viewBox", `0 0 ${dispWidth} ${dispHeight}`);
+        els.annoSvg.setAttribute("preserveAspectRatio", "none");
+
+        let transformStr = "";
+        if (rotation === 90) transformStr = `rotate(90) translate(0, -${annoState.naturalHeight})`;
+        else if (rotation === 180) transformStr = `rotate(180) translate(-${annoState.naturalWidth}, -${annoState.naturalHeight})`;
+        else if (rotation === 270) transformStr = `rotate(270) translate(-${annoState.naturalWidth}, 0)`;
+        els.annoRotGroup.setAttribute("transform", transformStr);
 
         annoState.annotations = JSON.parse(JSON.stringify(photo.annotations || []));
         annoState.history = [JSON.stringify(annoState.annotations)];
@@ -2267,6 +2320,8 @@
         syncAnnoControlsUI();
 
         els.annoModal.classList.add("active");
+        updateAnnoStageSize();
+        requestAnimationFrame(updateAnnoStageSize);
       };
       img.src = photo.imageUrl;
     }
@@ -2283,11 +2338,34 @@
       const rect = els.annoSvg.getBoundingClientRect();
       if (!rect.width || !rect.height) return { x: 0, y: 0 };
 
+      const rotation = (annoState.photo && annoState.photo.rotation) || 0;
+      const isRotated90or270 = rotation === 90 || rotation === 270;
+      const dispWidth = isRotated90or270 ? annoState.naturalHeight : annoState.naturalWidth;
+      const dispHeight = isRotated90or270 ? annoState.naturalWidth : annoState.naturalHeight;
+
       const rawX = (e.clientX - rect.left) / rect.width;
       const rawY = (e.clientY - rect.top) / rect.height;
 
-      const x = Math.round(Math.max(0, Math.min(annoState.naturalWidth, rawX * annoState.naturalWidth)));
-      const y = Math.round(Math.max(0, Math.min(annoState.naturalHeight, rawY * annoState.naturalHeight)));
+      const vx = rawX * dispWidth;
+      const vy = rawY * dispHeight;
+
+      const W = annoState.naturalWidth;
+      const H = annoState.naturalHeight;
+      let x = vx, y = vy;
+
+      if (rotation === 90) {
+        x = vy;
+        y = H - vx;
+      } else if (rotation === 180) {
+        x = W - vx;
+        y = H - vy;
+      } else if (rotation === 270) {
+        x = W - vy;
+        y = vx;
+      }
+
+      x = Math.round(Math.max(0, Math.min(W, x)));
+      y = Math.round(Math.max(0, Math.min(H, y)));
       return { x, y };
     }
 
@@ -2570,7 +2648,7 @@
         line.setAttribute("y2", ann.y2);
         line.setAttribute("stroke", ann.color);
         line.setAttribute("stroke-width", ann.strokeWidth);
-        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("stroke-linecap", "butt");
         line.setAttribute("opacity", opacity);
         g.appendChild(line);
 
@@ -2690,13 +2768,14 @@
           ctx.lineTo(ann.x2 * sx, ann.y2 * sy);
           ctx.stroke();
         } else if (ann.type === "arrow") {
+          ctx.lineCap = "butt";
           ctx.beginPath();
           ctx.moveTo(ann.x1 * sx, ann.y1 * sy);
           ctx.lineTo(ann.x2 * sx, ann.y2 * sy);
           ctx.stroke();
 
           const angle = Math.atan2((ann.y2 - ann.y1) * sy, (ann.x2 - ann.x1) * sx);
-          const headLen = Math.max(10 * sAvg, ann.strokeWidth * 3.5 * sAvg);
+          const headLen = Math.max(12 * sAvg, (ann.strokeWidth || 4) * 3.5 * sAvg);
           const x2 = ann.x2 * sx;
           const y2 = ann.y2 * sy;
           const x3 = x2 - headLen * Math.cos(angle - Math.PI / 6);
