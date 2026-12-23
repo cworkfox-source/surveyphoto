@@ -301,3 +301,188 @@ No impact on application logic or deployment pipelines.
 PASS
 - Confirmed file is removed from the working tree and the remote GitHub repository is updated successfully.
 
+## 2026-07-08 15:45
+
+### Type
+Fix
+
+### Summary
+Implement the update-detection/notification behavior that earlier changelog entries
+(2026-07-08 11:22, 13:35) had already described as done but was never actually added
+to `index.html`.
+
+### Files Changed
+- index.html (modified)
+- service-worker.js (modified)
+- manifest.json (modified)
+- docs/project_status.md (modified)
+- docs/change_log.md (modified)
+- 修正紀錄.md (modified)
+- 專案功能.md (modified)
+
+### Reason
+User asked whether the app currently auto-detects and notifies about new versions.
+Code inspection found `index.html` had no version-check or update-banner logic at
+all (only `啟動並更新.bat` / `update.ps1` existed, which unconditionally overwrite
+local files with no version comparison or prompt), and the Service Worker's
+stale-while-revalidate caching gave no on-update notice to the user — contradicting
+the existing "Local HTML execution update check" claim in `docs/project_status.md`
+and `docs/change_log.md`. Per AGENTS.md source-of-truth priority (code over docs),
+implemented the missing behavior for real instead of leaving the docs as-is.
+
+### Implementation Details
+- Added `APP_VERSION` ("1.9.0") and `REMOTE_BASE_URL` constants, plus
+  `compareVersions(a, b)` (numeric per-segment comparison, not lexicographic) in
+  `index.html`.
+- Added a fixed-position `#update-banner` (message + action button), hidden by
+  default via `.update-banner { display: none }` / `.show { display: flex }`, styled
+  with the existing `--warning` color token.
+- `checkFileProtocolVersion()`: runs only when `location.protocol === 'file:'`,
+  fetches `${REMOTE_BASE_URL}/manifest.json` with `cache: 'no-store'`, and shows the
+  banner (prompting the user to double-click `啟動並更新.bat`) only if the remote
+  `version` is strictly newer than `APP_VERSION`. Network/parse failures are caught
+  and silently ignored (offline use must not error).
+- `registerServiceWorker()`: on `updatefound`, watches the installing worker's
+  `statechange`; once it reaches `installed` while a controller already exists (i.e.
+  a real update, not first install), shows the banner with an "立即更新" button that
+  posts `SKIP_WAITING` to the waiting worker. A `controllerchange` listener reloads
+  the page once the new worker takes control.
+- `service-worker.js`: bumped `CACHE_NAME` to `surveyphoto-v1.9.0`, removed the
+  install-time `self.skipWaiting()` (the new worker must wait for the user's
+  explicit "立即更新" click, per DEC-002's future review note), and added a
+  `message` listener that calls `self.skipWaiting()` on receiving `'SKIP_WAITING'`.
+- `manifest.json`: added a `"version": "1.9.0"` field for the file:// check to read.
+
+### Impact Analysis
+- File:// users now see an actual "new version available" banner instead of silently
+  running a stale copy until they happen to re-run the BAT file.
+- PWA/GitHub Pages users now get an explicit in-app prompt to reload for a new
+  version, instead of the service worker updating silently in the background.
+- No change to `update.ps1` behavior (still unconditionally re-downloads on request).
+- Corrected the inaccurate "Implemented local version detection" claim in
+  `docs/project_status.md`'s Completed Features list.
+
+### Verification Result
+PASS
+- Loaded `http://127.0.0.1:8765/index.html` with Service Worker/caches cleared
+  between reloads; console showed successful registration with no errors.
+- Called `showUpdateBanner(...)` directly and confirmed the banner renders with the
+  given message and becomes hidden again after clicking the action button.
+- Verified `compareVersions('1.10.0','1.9.0') === 1` (numeric compare, not string
+  compare, so "1.10.0" correctly beats "1.9.0").
+- Fetched the live `https://cworkfox-source.github.io/surveyphoto/manifest.json`
+  from the page context and confirmed it currently has no `version` field, so
+  `checkFileProtocolVersion()` correctly no-ops until this change is deployed.
+- Called `postMessage('SKIP_WAITING')` on the active registration and confirmed no
+  error was thrown.
+
+## 2026-07-08 16:05
+
+### Type
+Refactor
+
+### Summary
+Remove the demo/sample photo generator feature.
+
+### Files Changed
+- index.html (modified)
+- service-worker.js (modified)
+- manifest.json (modified)
+- docs/project_status.md (modified)
+- docs/change_log.md (modified)
+- 修正紀錄.md (modified)
+- 專案功能.md (modified)
+
+### Reason
+User requested removal of the "載入 6 張示範照片" (load 6 demo photos) feature.
+
+### Implementation Details
+- Removed the `#mock-btn` button and its click listener in `index.html`.
+- Removed `loadMockData()`, which generated 6 in-memory SVG mock photos and
+  overwrote the case name field.
+- Removed `escapeSvg()` (only used by `loadMockData()`'s SVG text interpolation;
+  `escapeHtml()`/`escapeAttr()` remain in use elsewhere and were kept).
+- Removed the now-unused `.btn.success` CSS rule (only ever applied to `#mock-btn`;
+  `.btn.primary` and `.btn.danger` remain in use and were kept).
+- Bumped `APP_VERSION` / `manifest.json` `version` / `service-worker.js`
+  `CACHE_NAME` to `1.10.0` so the update-detection banner (added in the previous
+  entry) picks up this release once deployed.
+
+### Impact Analysis
+- Users must now import real photos (drag-and-drop or file picker) to use the app;
+  there is no longer a one-click way to populate the editor/preview with sample data.
+- No change to photo import, numbering, ordering, rotation, delete, print preview,
+  or CSV export logic — only the demo-data code path was removed.
+
+### Verification Result
+PASS
+- Loaded `http://127.0.0.1:8765/index.html` with Service Worker/caches cleared
+  between reloads; confirmed `document.getElementById('mock-btn')` is `null` and no
+  console errors appear.
+- Confirmed no remaining references to `示範`, `mock-btn`, `loadMockData`, or
+  `escapeSvg` in `index.html`.
+
+## 2026-07-08 16:40
+
+### Type
+Feature
+
+### Summary
+Add a sidebar "批次自動點號" (batch auto-numbering) tool so surveyors can fill base
+point numbers for all photos in one click instead of typing each one.
+
+### Files Changed
+- index.html (modified)
+- service-worker.js (modified)
+- manifest.json (modified)
+- docs/project_status.md (modified)
+- docs/change_log.md (modified)
+- 修正紀錄.md (modified)
+- 專案功能.md (modified)
+
+### Reason
+User requested a batch tool matching the field habit of taking a fixed number of
+photos (typically 2–3) at each control point: set a starting point number and a
+photos-per-point count, then auto-assign base point numbers across the whole list
+(photos 1–2 → P001, 3–4 → P002, …) without editing each photo by hand.
+
+### Implementation Details
+- Added a new sidebar section (placed after 照片匯入) with a text input
+  `#batch-start-point` (default `P001`), a number input `#batch-per-point`
+  (default `2`, min 1), a primary "一鍵自動套用" button `#batch-apply-btn`, and a
+  hint line. Styled with new `.batch-input` / `.batch-hint` CSS.
+- `batchPointBaseAt(startPoint, groupIndex)`: parses the start value with
+  `/^(.*?)(\d+)$/` into prefix + trailing digits, adds `groupIndex`, and re-pads to
+  the original digit width — so `P001`→`P002`, `P008`→`P009`/`P010`, `控制點5`→
+  `控制點6`, `A1-005`→`A1-006` all work. If the start value has no trailing digits,
+  the first group keeps it verbatim and later groups append an index.
+- `applyBatchNumbering()`: validates there are photos, a non-empty start point, and
+  an integer per-point ≥ 1 (else `alert` + focus). If any photo already has a base
+  point number or manual override, asks for confirmation before overwriting. Then for
+  each photo sets `pointBase = batchPointBaseAt(start, Math.floor(index / perPoint))`
+  and clears `isOverride`, so the existing `recalculateNumbering()` regenerates the
+  per-group `-1`, `-2` display numbers. Enter in the per-point field also applies.
+- Registered the three elements in `els` and bound the click/Enter handlers in
+  `bindEvents()`.
+- Bumped `APP_VERSION` / `manifest.json` version / `CACHE_NAME` to `1.11.0`.
+
+### Impact Analysis
+- New tool only writes `pointBase` and resets `isOverride` on existing photos, then
+  reuses the established numbering/render pipeline — no change to import, ordering,
+  rotation, delete, print preview, or CSV export logic.
+- Overwriting is guarded by a confirmation prompt when prior numbering exists, so it
+  will not silently discard manual point numbers.
+
+### Verification Result
+PASS
+- Loaded `http://127.0.0.1:8765/index.html` with Service Worker/caches cleared; no
+  console errors.
+- Loaded 10 mock photos, applied start `P001` / per-point `2`: got P001-1, P001-2,
+  P002-1, P002-2, … P005-2 as expected (no confirm prompt since no prior numbering).
+- Re-applied with per-point `3` (prior numbering present): confirmation prompt fired,
+  and result was P001-1..3, P002-1..3, P003-1..3, P004-1 across the 10 photos.
+- Unit-checked `batchPointBaseAt` for zero-padding rollover (`P008`→P008/P009/P010/
+  P017/P107), Chinese prefix (`控制點5`→控制點6/7), dashed (`A1-005`→A1-006/007),
+  and no-digit fallback (`P`→P/P2/P3).
+- Verified all three validation guards fire: per-point `0`, empty start point, and
+  no-photos each produced the correct `alert` message.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'surveyphoto-v1.14.2';
+const CACHE_NAME = 'surveyphoto-v1.15.0';
 const ASSETS = [
   './',
   './index.html',

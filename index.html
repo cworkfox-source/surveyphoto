@@ -18,6 +18,7 @@
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
+      --text-muted: #64748b;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --success: #059669;
@@ -118,6 +119,104 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .header-actions .btn {
+      width: auto;
+      min-height: 38px;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    .drag-handle:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .toast-stack {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 200;
+      transform: translateX(-50%);
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: min(620px, 92vw);
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      box-shadow: var(--shadow);
+      pointer-events: auto;
+    }
+
+    .toast.warn {
+      background: #92400e;
+    }
+
+    .toast button {
+      flex: 0 0 auto;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast button:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      place-items: center;
+      background: rgba(37, 99, 235, 0.2);
+      border: 4px dashed var(--primary);
+      pointer-events: none;
+    }
+
+    .drop-overlay span {
+      padding: 16px 28px;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+
+    body.file-dragging .drop-overlay {
+      display: grid;
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -148,6 +247,7 @@
       gap: 14px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      margin-left: auto;
     }
 
     .field-inline {
@@ -398,7 +498,22 @@
       background: #fef2f2;
     }
 
+    .batch-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .editor-header {
+      position: sticky;
+      top: -18px;
+      z-index: 5;
+      margin-top: -18px;
+      padding-top: 18px;
+      background: var(--bg);
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -420,11 +535,101 @@
       line-height: 1.5;
     }
 
+    .editor-tools {
+      display: grid;
+      justify-items: end;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .editor-tools select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      padding: 5px 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .photo-count {
       color: var(--muted);
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
+    }
+
+    .unnumbered-btn,
+    .mini-btn {
+      background: none;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .unnumbered-btn {
+      color: #b45309;
+      font-size: 12px;
+      text-decoration: underline;
+    }
+
+    .mini-btns {
+      display: flex;
+      gap: 3px;
+    }
+
+    .mini-btn {
+      font-size: 10px;
+      padding: 1px 4px;
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      background: #eff6ff;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .file-meta {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .drag-handle {
+      width: 30px;
+      padding: 2px 0;
+      border-radius: 6px;
+      color: #64748b;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .drag-handle:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .photo-card.dragging {
+      opacity: 0.4;
+    }
+
+    .photo-card.drop-before {
+      box-shadow: 0 -4px 0 0 var(--primary);
+    }
+
+    .photo-card.drop-after {
+      box-shadow: 0 4px 0 0 var(--primary);
     }
 
     .editor-grid {
@@ -447,14 +652,19 @@
 
     .photo-card {
       display: grid;
-      grid-template-columns: 42px 88px minmax(0, 1fr) 96px;
-      gap: 12px;
+      grid-template-columns: 34px 88px minmax(0, 1fr);
+      gap: 8px 12px;
       align-items: center;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      scroll-margin: 90px 0 16px;
+    }
+
+    .photo-card:focus-within {
+      border-color: var(--primary);
     }
 
     .photo-card.flash {
@@ -551,9 +761,13 @@
       transition: transform 0.15s ease;
     }
 
+    .thumb img:not([src]) {
+      visibility: hidden;
+    }
+
     .photo-form {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 8px 10px;
       min-width: 0;
     }
@@ -572,10 +786,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px;
       color: var(--muted);
       font-size: 11px;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .photo-field input,
@@ -599,15 +814,23 @@
     }
 
     .photo-actions {
+      grid-column: 3;
       display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+    }
+
+    .sort-col,
+    .thumb {
+      grid-row: 1 / span 2;
     }
 
     .icon-btn {
       width: 100%;
-      height: 36px;
+      height: 30px;
       grid-auto-flow: column;
-      gap: 6px;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
       font-size: 12px;
       font-weight: 900;
@@ -831,7 +1054,13 @@
       background: #fff;
     }
 
+    .print-photo-card.linked {
+      outline: 1mm solid var(--primary);
+      outline-offset: -0.4mm;
+    }
+
     .print-photo-image {
+      position: relative;
       flex: 1;
       min-height: 0;
       display: flex;
@@ -946,6 +1175,12 @@
       .editor-panel {
         padding: 14px;
       }
+
+      .editor-header {
+        top: -14px;
+        margin-top: -14px;
+        padding-top: 14px;
+      }
     }
 
     @media (max-width: 1180px) {
@@ -982,6 +1217,13 @@
 
       #preview-desk {
         min-height: 620px;
+        touch-action: auto;
+      }
+
+      .editor-header {
+        position: static;
+        margin-top: 0;
+        padding-top: 0;
       }
     }
 
@@ -1000,7 +1242,7 @@
       }
 
       .photo-card {
-        grid-template-columns: 42px 78px minmax(0, 1fr);
+        grid-template-columns: 34px 78px minmax(0, 1fr);
       }
 
       .thumb {
@@ -1013,8 +1255,9 @@
         grid-column: 1 / -1;
       }
 
-      .photo-actions {
-        grid-template-columns: 1fr 1fr;
+      .sort-col,
+      .thumb {
+        grid-row: auto;
       }
     }
 
@@ -1046,8 +1289,15 @@
       .sidebar,
       .editor-panel,
       .preview-toolbar,
+      .update-banner,
+      .toast-stack,
+      .drop-overlay,
       .modal-overlay {
         display: none !important;
+      }
+
+      .print-photo-card.linked {
+        outline: none !important;
       }
 
       .app-body,
@@ -1407,6 +1657,13 @@
       gap: 10px;
     }
 
+    .anno-footer-btns .btn {
+      width: auto;
+      min-height: 40px;
+      padding: 8px 18px;
+      white-space: nowrap;
+    }
+
     .anno-count-badge {
       background: #2563eb;
       color: #fff;
@@ -1433,8 +1690,6 @@
         <label for="project-case-name">案名</label>
         <select id="project-case-preset" title="快速帶入字號範本">
           <option value="">快速帶入字號...</option>
-          <option value="115年山土測字第號">115年山土測字第號</option>
-          <option value="115年山建測字第號">115年山建測字第號</option>
         </select>
         <input id="project-case-name" type="text" placeholder="請輸入案件名稱">
       </div>
@@ -1442,6 +1697,13 @@
         <label for="project-date">日期</label>
         <input id="project-date" type="date">
       </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" type="button" id="undo-btn" title="沒有可復原的操作" disabled>↶ 復原</button>
+      <button class="btn primary" type="button" id="print-btn" title="列印 / 匯出 PDF (Ctrl+P)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9V3h12v6h2a2 2 0 0 1 2 2v6h-4v4H6v-4H2v-6a2 2 0 0 1 2-2h2Zm2-4v4h8V5H8Zm8 10H8v4h8v-4Z"/></svg>
+        <span id="print-btn-label">列印 / 匯出 PDF</span>
+      </button>
     </div>
   </header>
 
@@ -1455,7 +1717,7 @@
         <label class="upload-zone" id="drop-zone" for="file-input">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <strong>拖曳照片到這裡，或點選選擇檔案</strong>
-          <span>支援 JPG、PNG、WebP，可一次匯入多張</span>
+          <span>JPG、PNG、WebP，也可 Ctrl+V 貼上</span>
           <input id="file-input" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden>
         </label>
       </section>
@@ -1474,6 +1736,10 @@
             <span class="control-label">每點照片數</span>
             <input id="batch-per-point" class="batch-input" type="number" min="1" step="1" value="2">
           </div>
+          <label class="batch-check">
+            <input id="batch-only-empty" type="checkbox">
+            只填尚未編號的照片
+          </label>
           <button class="btn primary" type="button" id="batch-apply-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9ZM8 10l1.5-3.5L13 5 9.5 3.5 8 0 6.5 3.5 3 5l3.5 1.5L8 10Zm10 14 1.5-3.5L23 19l-3.5-1.5L18 14l-1.5 3.5L13 19l3.5 1.5L18 24ZM4.7 20.7 3.3 19.3 16.6 6l1.4 1.4L4.7 20.7Z"/></svg>
             一鍵自動套用
@@ -1491,8 +1757,8 @@
           <div class="control-item">
             <span class="control-label">快速套用</span>
             <div class="btn-row">
-              <button class="btn" type="button" data-preset="portrait_standard">直式 A4 / 4 張</button>
-              <button class="btn" type="button" data-preset="landscape_standard">橫式 A4 / 4 張</button>
+              <button class="btn" type="button" data-preset="portrait_standard">直式 4 張</button>
+              <button class="btn" type="button" data-preset="landscape_standard">橫式 4 張</button>
             </div>
           </div>
           <div class="control-item">
@@ -1555,10 +1821,6 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/></svg>
           操作
         </div>
-        <button class="btn primary" type="button" id="print-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9V3h12v6h2a2 2 0 0 1 2 2v6h-4v4H6v-4H2v-6a2 2 0 0 1 2-2h2Zm2-4v4h8V5H8Zm8 10H8v4h8v-4Z"/></svg>
-          列印 / 匯出 PDF
-        </button>
         <button class="btn" type="button" id="guide-btn">列印設定說明</button>
         <button class="btn" type="button" id="csv-btn">匯出 CSV 清單</button>
         <button class="btn danger" type="button" id="reset-overrides-btn">重設手動編號</button>
@@ -1570,9 +1832,17 @@
       <div class="editor-header">
         <div>
           <h1>照片清單與點號編輯</h1>
-          <p>輸入基礎點號後會自動產生 -1、-2 編號；按 Enter 可移到下一張照片。</p>
+          <p>輸入基礎點號會自動產生 -1、-2；按 Enter 跳到下一張，拖曳 ⠿ 可調整順序。</p>
         </div>
-        <div class="photo-count" id="photo-count">0 張</div>
+        <div class="editor-tools">
+          <div class="photo-count"><button class="unnumbered-btn" type="button" id="unnumbered-btn" title="跳到第一張未編號的照片" hidden></button> <span id="photo-count">0 張</span></div>
+          <select id="sort-photos" aria-label="照片排序" title="重新排列全部照片">
+            <option value="">排序…</option>
+            <option value="name">依檔名</option>
+            <option value="time">依檔案修改時間</option>
+            <option value="reverse">反轉目前順序</option>
+          </select>
+        </div>
       </div>
       <div class="editor-grid" id="editor-grid">
         <div class="empty-state">尚未匯入照片</div>
@@ -1583,7 +1853,7 @@
       <div class="preview-toolbar">
         <div class="preview-title">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7s-9-4.5-10-7c1-2.5 5-7 10-7Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>
-          即時列印預覽
+          即時列印預覽 <span id="page-count"></span>
         </div>
         <div class="zoom-widget">
           預覽縮放
@@ -1597,6 +1867,9 @@
       </div>
     </section>
   </div>
+
+  <div class="drop-overlay" aria-hidden="true"><span>放開即可匯入</span></div>
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
 
   <div class="modal-overlay" id="guide-modal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -1660,8 +1933,8 @@
         <div class="anno-toolbar-divider"></div>
 
         <div class="anno-prop-group">
-          <label for="anno-width-range">線條粗細 <span id="anno-width-val">4px</span></label>
-          <input type="range" id="anno-width-range" min="1" max="30" value="4">
+          <label for="anno-width-range">線條粗細 <span id="anno-width-val">5</span></label>
+          <input type="range" id="anno-width-range" min="1" max="30" value="5">
         </div>
 
         <div class="anno-prop-group">
@@ -1676,8 +1949,8 @@
             <input type="text" id="anno-text-input" placeholder="輸入文字內容..." value="標註">
           </div>
           <div class="anno-prop-group">
-            <label for="anno-fontsize-range">大小 <span id="anno-fontsize-val">28px</span></label>
-            <input type="range" id="anno-fontsize-range" min="12" max="96" value="28">
+            <label for="anno-fontsize-range">大小 <span id="anno-fontsize-val">40</span></label>
+            <input type="range" id="anno-fontsize-range" min="12" max="120" value="40">
           </div>
         </div>
       </div>
@@ -1698,6 +1971,7 @@
         <div class="anno-footer-tip">💡 提示：點擊工具後在照片上拖曳繪製；點擊「選取」可點按已畫圖形調整屬性或移動位置。</div>
         <div class="anno-footer-btns">
           <button class="btn secondary" type="button" id="anno-cancel-btn">取消</button>
+          <button class="btn" type="button" id="anno-save-next-btn">儲存並編輯下一張</button>
           <button class="btn primary" type="button" id="anno-save-btn">儲存標註</button>
         </div>
       </div>
@@ -1705,7 +1979,7 @@
   </div>
 
   <script>
-    const APP_VERSION = "1.14.2";
+    const APP_VERSION = "1.15.0";
     const REMOTE_BASE_URL = "https://cworkfox-source.github.io/surveyphoto";
 
     function compareVersions(a, b) {
@@ -1807,6 +2081,7 @@
 
     let suppressRender = false;
     let previewRenderSerial = 0;
+    let previewJob = Promise.resolve();
     let editorRenderSerial = 0;
     let previewAutoZoom = true;
     let resizeObserver = null;
@@ -1822,16 +2097,173 @@
       cacheElements();
       bindEvents();
 
-      const today = new Date().toISOString().slice(0, 10);
+      // 用本地日期；toISOString() 是 UTC，台灣早上 8 點前會變成前一天
+      const now = new Date();
+      const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+        .map((n) => String(n).padStart(2, "0")).join("-");
       els.projectDate.value = today;
       state.projectMeta.date = today;
+
+      fillCasePresets(now.getFullYear() - 1911);
+      loadPreferences();
 
       renderAll();
     });
 
+    function fillCasePresets(rocYear) {
+      [rocYear, rocYear - 1].forEach((year) => {
+        ["土", "建"].forEach((kind) => {
+          const text = `${year}年山${kind}測字第號`;
+          els.projectCasePreset.add(new Option(text, text));
+        });
+      });
+    }
+
+    // ---- 偏好設定：只記住版面選項與每點張數，不儲存照片、案名等案件資料 ----
+    const PREFS_KEY = "surveyphoto.preferences";
+
+    function loadPreferences() {
+      let prefs = null;
+      try {
+        prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      } catch (error) {
+        return; // 瀏覽器停用儲存或內容損毀時使用預設值
+      }
+      if (!prefs || typeof prefs !== "object") return;
+
+      suppressRender = true;
+      Object.keys(state.projectSettings).forEach((key) => {
+        const buttons = [...document.querySelectorAll(`.segmented[data-setting="${key}"] button`)];
+        if (buttons.some((button) => button.dataset.value === String(prefs[key]))) {
+          setLayoutSetting(key, prefs[key]);
+        }
+      });
+      suppressRender = false;
+      if (Number.isInteger(prefs.perPoint) && prefs.perPoint > 0) els.batchPerPoint.value = prefs.perPoint;
+    }
+
+    function savePreferences() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          ...state.projectSettings,
+          perPoint: parseInt(els.batchPerPoint.value, 10) || undefined
+        }));
+      } catch (error) {
+        // 無法儲存偏好不影響使用
+      }
+    }
+
+    // ---- 提示訊息 ----
+    function showToast(message, { actionLabel, onAction, warn = false, duration = 5000 } = {}) {
+      const stack = document.getElementById("toast-stack");
+      while (stack.children.length >= 3) stack.firstChild.remove();
+
+      const toast = document.createElement("div");
+      toast.className = `toast${warn ? " warn" : ""}`;
+      const text = document.createElement("span");
+      text.textContent = message;
+      toast.appendChild(text);
+      if (actionLabel) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = actionLabel;
+        button.addEventListener("click", () => {
+          toast.remove();
+          onAction();
+        });
+        toast.appendChild(button);
+      }
+      stack.appendChild(toast);
+      setTimeout(() => toast.remove(), duration);
+    }
+
+    // ---- 復原：每次變更前記下清單順序與各照片欄位 ----
+    const MAX_UNDO = 50;
+    const UNDO_FIELDS = ["pointBase", "displayNo", "note", "rotation", "isOverride", "annotations"];
+    const undoStack = [];
+    const knownPhotos = new Set();
+    let textEditKey = null;
+
+    function pushUndo(label) {
+      textEditKey = null;
+      undoStack.push({
+        label,
+        photos: state.photos.map((photo) => ({
+          photo,
+          fields: Object.fromEntries(UNDO_FIELDS.map((key) => [key, photo[key]]))
+        }))
+      });
+      if (undoStack.length > MAX_UNDO) undoStack.shift();
+      releaseUnusedPhotos();
+      updateUndoButton();
+    }
+
+    // 同一欄位連續輸入只算一步
+    function pushTextUndo(key) {
+      if (textEditKey === key) return;
+      pushUndo("文字輸入");
+      textEditKey = key;
+    }
+
+    function undoLast() {
+      const entry = undoStack.pop();
+      if (!entry) return;
+      textEditKey = null;
+      state.photos = entry.photos.map(({ photo, fields }) => {
+        if (photo.annotations !== fields.annotations) revokeOutputCache(photo);
+        return Object.assign(photo, fields);
+      });
+      releaseUnusedPhotos();
+      updateUndoButton();
+      recalculateNumbering();
+      renderAll();
+      showToast(`已復原：${entry.label}`, { duration: 2500 });
+    }
+
+    // 復原紀錄已不再引用的照片才釋放記憶體
+    function releaseUnusedPhotos() {
+      const inUse = new Set(state.photos);
+      undoStack.forEach((entry) => entry.photos.forEach(({ photo }) => inUse.add(photo)));
+      knownPhotos.forEach((photo) => {
+        if (inUse.has(photo)) return;
+        revokePhotoUrls(photo);
+        knownPhotos.delete(photo);
+      });
+    }
+
+    function updateUndoButton() {
+      const last = undoStack[undoStack.length - 1];
+      els.undoBtn.disabled = !last;
+      els.undoBtn.title = last ? `復原：${last.label} (Ctrl+Z)` : "沒有可復原的操作";
+    }
+
+    function toastWithUndo(message) {
+      const entry = undoStack[undoStack.length - 1];
+      showToast(message, {
+        actionLabel: "復原",
+        onAction: () => {
+          // 之後又有其他變更時，不可誤退別的步驟
+          if (undoStack[undoStack.length - 1] === entry) undoLast();
+          else showToast("之後已有其他變更，請用上方「復原」逐步退回。", { warn: true });
+        }
+      });
+    }
+
+    function isTextEntry(target) {
+      return target instanceof HTMLElement &&
+        (target.matches("textarea, select, input:not([type=range]):not([type=color]):not([type=checkbox])"));
+    }
+
     function cacheElements() {
+      els.undoBtn = document.getElementById("undo-btn");
+      els.printBtn = document.getElementById("print-btn");
+      els.printBtnLabel = document.getElementById("print-btn-label");
+      els.sortPhotos = document.getElementById("sort-photos");
+      els.unnumberedBtn = document.getElementById("unnumbered-btn");
+      els.pageCount = document.getElementById("page-count");
+      els.batchOnlyEmpty = document.getElementById("batch-only-empty");
+      els.annoSaveNextBtn = document.getElementById("anno-save-next-btn");
       els.fileInput = document.getElementById("file-input");
-      els.dropZone = document.getElementById("drop-zone");
       els.editorGrid = document.getElementById("editor-grid");
       els.photoCount = document.getElementById("photo-count");
       els.previewDesk = document.getElementById("preview-desk");
@@ -1881,26 +2313,8 @@
         event.target.value = "";
       });
 
-      ["dragenter", "dragover"].forEach((eventName) => {
-        els.dropZone.addEventListener(eventName, (event) => {
-          event.preventDefault();
-          els.dropZone.classList.add("dragover");
-        });
-      });
-
-      ["dragleave", "drop"].forEach((eventName) => {
-        els.dropZone.addEventListener(eventName, (event) => {
-          event.preventDefault();
-          els.dropZone.classList.remove("dragover");
-        });
-      });
-
-      els.dropZone.addEventListener("drop", (event) => {
-        addFiles(event.dataTransfer.files);
-      });
-
-      window.addEventListener("dragover", preventFileDropNavigation);
-      window.addEventListener("drop", preventFileDropNavigation);
+      setupFileDropAndPaste();
+      setupPhotoDragSort();
 
       document.querySelectorAll(".segmented").forEach((group) => {
         group.addEventListener("click", (event) => {
@@ -1948,8 +2362,27 @@
       document.getElementById("csv-btn").addEventListener("click", exportCSV);
       document.getElementById("reset-overrides-btn").addEventListener("click", resetNumberingOverrides);
       els.batchApplyBtn.addEventListener("click", applyBatchNumbering);
-      els.batchPerPoint.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") applyBatchNumbering();
+      [els.batchStartPoint, els.batchPerPoint].forEach((input) => {
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" && !event.isComposing) applyBatchNumbering();
+        });
+      });
+      els.batchPerPoint.addEventListener("change", savePreferences);
+      els.undoBtn.addEventListener("click", undoLast);
+      els.sortPhotos.addEventListener("change", () => {
+        sortPhotos(els.sortPhotos.value);
+        els.sortPhotos.value = "";
+      });
+      els.unnumberedBtn.addEventListener("click", () => {
+        const photo = state.photos.find((item) => !item.displayNo.trim());
+        if (photo) revealEditorCard(photo.id, true);
+      });
+      document.addEventListener("keydown", handleGlobalKeydown);
+      // 照片只存在記憶體，避免誤關或誤按重新整理而遺失
+      window.addEventListener("beforeunload", (event) => {
+        if (state.photos.length === 0 && !state.b90Text.trim()) return;
+        event.preventDefault();
+        event.returnValue = "";
       });
       document.getElementById("clear-btn").addEventListener("click", clearAllPhotos);
       document.getElementById("modal-close").addEventListener("click", closeGuideModal);
@@ -1961,29 +2394,16 @@
       els.editorGrid.addEventListener("input", handleEditorInput);
       els.editorGrid.addEventListener("keydown", handleEditorKeydown);
       els.editorGrid.addEventListener("focusout", handleEditorFocusOut);
+      els.editorGrid.addEventListener("focusin", (event) => {
+        const id = event.target.closest(".photo-card")?.dataset.id;
+        if (id) highlightPreviewCard(id);
+      });
 
       els.b90ImportBtn.addEventListener("click", () => els.b90FileInput.click());
       els.b90FileInput.addEventListener("change", (e) => {
         const file = e.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const buffer = event.target.result;
-          let text = "";
-          try {
-            const utf8Decoder = new TextDecoder("utf-8", { fatal: true });
-            text = utf8Decoder.decode(buffer);
-          } catch (err) {
-            const big5Decoder = new TextDecoder("big5");
-            text = big5Decoder.decode(buffer);
-          }
-          state.b90Text = text;
-          els.b90TextArea.value = text;
-          renderPrintPreview();
-          els.b90FileInput.value = "";
-        };
-        reader.readAsArrayBuffer(file);
+        if (file) loadB90File(file);
+        els.b90FileInput.value = "";
       });
       els.b90TextArea.addEventListener("input", () => {
         state.b90Text = els.b90TextArea.value;
@@ -1993,10 +2413,175 @@
       setupPreviewPanning();
     }
 
-    function preventFileDropNavigation(event) {
-      if ([...event.dataTransfer?.types || []].includes("Files")) {
+    function loadB90File(file) {
+      const reader = new FileReader();
+      reader.onerror = () => showToast(`無法讀取 ${file.name}`, { warn: true });
+      reader.onload = (event) => {
+        const buffer = event.target.result;
+        let text = "";
+        try {
+          text = new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+        } catch (err) {
+          text = new TextDecoder("big5").decode(buffer);
+        }
+        state.b90Text = text;
+        els.b90TextArea.value = text;
+        renderPrintPreview();
+        showToast(`已匯入 B90 資料：${file.name}`);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // 檔案可拖到頁面任何位置；照片與 B90 (.b90 / .txt) 會自動分流
+    function setupFileDropAndPaste() {
+      const hasFiles = (event) => [...event.dataTransfer?.types || []].includes("Files");
+      const modalOpen = () => !!document.querySelector(".modal-overlay.active");
+
+      // 頁面內的圖片被拖動時，瀏覽器也會當成檔案拖曳；停用圖片原生拖曳，避免誤判為匯入
+      document.addEventListener("dragstart", (event) => {
+        if (event.target instanceof HTMLImageElement) event.preventDefault();
+      });
+
+      window.addEventListener("dragover", (event) => {
+        if (!hasFiles(event)) return;
         event.preventDefault();
+        document.body.classList.toggle("file-dragging", !modalOpen());
+      });
+      window.addEventListener("dragleave", (event) => {
+        if (!event.relatedTarget) document.body.classList.remove("file-dragging");
+      });
+      window.addEventListener("drop", (event) => {
+        document.body.classList.remove("file-dragging");
+        if (!hasFiles(event)) return;
+        event.preventDefault();
+        if (!modalOpen()) importFiles(event.dataTransfer.files);
+      });
+      document.addEventListener("paste", (event) => {
+        const files = event.clipboardData?.files;
+        if (!files || files.length === 0 || modalOpen()) return;
+        event.preventDefault();
+        importFiles(files);
+      });
+    }
+
+    function importFiles(fileList) {
+      const files = Array.from(fileList);
+      const b90File = files.find((file) => /\.(b90|txt)$/i.test(file.name));
+      if (b90File) loadB90File(b90File);
+      addFiles(files.filter((file) => file !== b90File));
+    }
+
+    function setupPhotoDragSort() {
+      let draggedId = null;
+      const clearMarks = () => els.editorGrid.querySelectorAll(".drop-before, .drop-after")
+        .forEach((card) => card.classList.remove("drop-before", "drop-after"));
+
+      els.editorGrid.addEventListener("dragstart", (event) => {
+        const card = event.target.closest?.(".drag-handle")?.closest(".photo-card");
+        if (!card) {
+          event.preventDefault();
+          return;
+        }
+        draggedId = card.dataset.id;
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", "");
+        event.dataTransfer.setDragImage(card, 20, 20);
+        card.classList.add("dragging");
+      });
+
+      els.editorGrid.addEventListener("dragover", (event) => {
+        if (!draggedId) return;
+        event.preventDefault();
+        clearMarks();
+        const card = event.target.closest(".photo-card");
+        if (!card || card.dataset.id === draggedId) return;
+        const rect = card.getBoundingClientRect();
+        card.classList.add(event.clientY < rect.top + rect.height / 2 ? "drop-before" : "drop-after");
+      });
+
+      els.editorGrid.addEventListener("drop", (event) => {
+        if (!draggedId) return;
+        event.preventDefault();
+        // 重繪清單會移除來源元素而不觸發 dragend，因此在這裡就要清掉拖曳狀態
+        const movedId = draggedId;
+        draggedId = null;
+        const card = els.editorGrid.querySelector(".drop-before, .drop-after");
+        if (!card) return;
+        const from = state.photos.findIndex((photo) => photo.id === movedId);
+        let to = state.photos.findIndex((photo) => photo.id === card.dataset.id);
+        if (card.classList.contains("drop-after")) to += 1;
+        if (from < to) to -= 1;
+        clearMarks();
+        movePhotoTo(movedId, to);
+      });
+
+      els.editorGrid.addEventListener("dragend", () => {
+        draggedId = null;
+        clearMarks();
+        els.editorGrid.querySelector(".photo-card.dragging")?.classList.remove("dragging");
+      });
+    }
+
+    function handleGlobalKeydown(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "p") {
+        event.preventDefault();
+        triggerPrint();
+        return;
       }
+      if (els.guideModal.classList.contains("active")) {
+        if (event.key === "Escape") closeGuideModal();
+        return;
+      }
+      if (els.annoModal.classList.contains("active") || isTextEntry(event.target)) return;
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "z") {
+        event.preventDefault();
+        undoLast();
+      }
+    }
+
+    function revealEditorCard(id, focusPoint = false) {
+      const card = els.editorGrid.querySelector(`.photo-card[data-id="${id}"]`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      card.classList.add("flash");
+      setTimeout(() => card.classList.remove("flash"), 600);
+      if (focusPoint) card.querySelector(".point-base-input").focus({ preventScroll: true });
+    }
+
+    // 編輯哪一張，預覽就標示並捲到哪一張
+    function highlightPreviewCard(id) {
+      els.previewDesk.querySelector(".print-photo-card.linked")?.classList.remove("linked");
+      const card = els.previewDesk.querySelector(`.print-photo-card[data-id="${id}"]`);
+      if (!card) return;
+      card.classList.add("linked");
+
+      const desk = els.previewDesk;
+      if (desk.scrollHeight <= desk.clientHeight) return;
+      const deskRect = desk.getBoundingClientRect();
+      const rect = card.getBoundingClientRect();
+      if (rect.top >= deskRect.top && rect.bottom <= deskRect.bottom) return;
+      desk.scrollTop += rect.top - deskRect.top - Math.max(16, (deskRect.height - rect.height) / 2);
+    }
+
+    function sortPhotos(mode) {
+      if (!mode || state.photos.length < 2) return;
+      const labels = { name: "依檔名排序", time: "依檔案修改時間排序", reverse: "反轉順序" };
+      pushUndo(labels[mode]);
+      if (mode === "name") state.photos.sort((a, b) => compareFileNames(a.originalName, b.originalName));
+      if (mode === "time") {
+        state.photos.sort((a, b) =>
+          a.file.lastModified - b.file.lastModified || compareFileNames(a.originalName, b.originalName));
+      }
+      if (mode === "reverse") state.photos.reverse();
+      recalculateNumbering();
+      renderAll();
+      toastWithUndo(`已${labels[mode]}`);
+    }
+
+    function compareFileNames(a, b) {
+      // 去掉副檔名再比，01.jpg 才會排在 01-1.jpg 前面
+      const stem = (name) => name.replace(/\.[^.]+$/, "");
+      return stem(a).localeCompare(stem(b), "zh-Hant", { numeric: true });
     }
 
     function setupPreviewPanning() {
@@ -2005,6 +2590,7 @@
       let startY = 0;
       let startScrollLeft = 0;
       let startScrollTop = 0;
+      let pressedCardId = null;
 
       els.previewDesk.addEventListener("pointerdown", (event) => {
         if (event.button !== 0 || event.target.closest("input, button, textarea, a")) return;
@@ -2013,6 +2599,7 @@
         startY = event.clientY;
         startScrollLeft = els.previewDesk.scrollLeft;
         startScrollTop = els.previewDesk.scrollTop;
+        pressedCardId = event.target.closest(".print-photo-card")?.dataset.id || null;
         els.previewDesk.classList.add("dragging");
         els.previewDesk.setPointerCapture(event.pointerId);
       });
@@ -2022,6 +2609,14 @@
         event.preventDefault();
         els.previewDesk.scrollLeft = startScrollLeft - (event.clientX - startX);
         els.previewDesk.scrollTop = startScrollTop - (event.clientY - startY);
+      });
+
+      // 沒有拖曳的單純點擊：跳到左側對應的照片
+      els.previewDesk.addEventListener("pointerup", (event) => {
+        if (!isDragging || !pressedCardId) return;
+        if (Math.hypot(event.clientX - startX, event.clientY - startY) < 5) {
+          revealEditorCard(pressedCardId, true);
+        }
       });
 
       ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => {
@@ -2041,6 +2636,7 @@
           annoState.color = btn.dataset.color;
           syncAnnoControlsUI();
           updateSelectedAnnoProp("color", annoState.color);
+          pushAnnoHistory();
         });
       });
 
@@ -2053,7 +2649,7 @@
       els.annoWidthRange.addEventListener("input", (e) => {
         annoState.strokeWidth = parseInt(e.target.value, 10) || 1;
         syncAnnoControlsUI();
-        updateSelectedAnnoProp("strokeWidth", annoState.strokeWidth);
+        updateSelectedAnnoProp("strokeWidth", toPhotoPx(annoState.strokeWidth));
       });
 
       els.annoOpacityRange.addEventListener("input", (e) => {
@@ -2069,9 +2665,16 @@
 
       els.annoFontsizeRange.addEventListener("input", (e) => {
         annoState.fontSize = parseInt(e.target.value, 10) || 28;
-        els.annoFontsizeVal.textContent = `${annoState.fontSize}px`;
-        updateSelectedAnnoProp("fontSize", annoState.fontSize);
+        els.annoFontsizeVal.textContent = annoState.fontSize;
+        updateSelectedAnnoProp("fontSize", toPhotoPx(annoState.fontSize));
       });
+      els.annoTextInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.isComposing) els.annoTextInput.blur();
+      });
+
+      // 拖動滑桿或打字期間只更新畫面，放開後才記一步復原
+      [els.annoColorPicker, els.annoWidthRange, els.annoOpacityRange, els.annoTextInput, els.annoFontsizeRange]
+        .forEach((input) => input.addEventListener("change", pushAnnoHistory));
 
       els.annoUndoBtn.addEventListener("click", undoAnno);
       els.annoRedoBtn.addEventListener("click", redoAnno);
@@ -2095,15 +2698,18 @@
         }
       });
 
-      els.annoCloseBtn.addEventListener("click", closeAnnotationModal);
-      els.annoCancelBtn.addEventListener("click", closeAnnotationModal);
+      els.annoCloseBtn.addEventListener("click", requestCloseAnnotation);
+      els.annoCancelBtn.addEventListener("click", requestCloseAnnotation);
 
       els.annoSaveBtn.addEventListener("click", () => {
-        if (!annoState.photo) return;
-        annoState.photo.annotations = JSON.parse(JSON.stringify(annoState.annotations));
-        revokeOutputCache(annoState.photo);
-        renderAll();
+        saveAnnotations();
         closeAnnotationModal();
+      });
+      els.annoSaveNextBtn.addEventListener("click", () => {
+        const next = state.photos[state.photos.indexOf(annoState.photo) + 1];
+        saveAnnotations();
+        if (next) openAnnotationModal(next.id);
+        else closeAnnotationModal();
       });
 
       initAnnoSvgPointerEvents();
@@ -2111,8 +2717,9 @@
       // Modal 快捷鍵事件
       document.addEventListener("keydown", (e) => {
         if (!els.annoModal.classList.contains("active")) return;
-        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
-          if (e.key === "Escape") closeAnnotationModal();
+        if (e.isComposing) return;
+        if (isTextEntry(e.target)) {
+          if (e.key === "Escape") requestCloseAnnotation();
           return;
         }
 
@@ -2132,7 +2739,7 @@
             renderAnnoSvgShapes();
           }
         } else if (e.key === "Escape") {
-          closeAnnotationModal();
+          requestCloseAnnotation();
         }
       });
 
@@ -2152,10 +2759,15 @@
       naturalHeight: 0,
       activeTool: "select",
       color: "#ef4444",
-      strokeWidth: 4,
+      // 粗細與字級以「照片長邊 = 1000」為基準，高低解析度照片看起來一致；
+      // 寫入 annotations 時才換算成照片像素
+      strokeWidth: 5,
       opacity: 1.0,
       text: "標註",
-      fontSize: 28,
+      fontSize: 40,
+      unit: 1,
+      lastDrawTool: "arrow",
+      focusTextOnRelease: false,
       annotations: [],
       selectedIndex: -1,
       history: [],
@@ -2167,17 +2779,35 @@
       dragOffset: null
     };
 
+    function toPhotoPx(value) {
+      return Math.round(value * annoState.unit * 100) / 100;
+    }
+
+    function toRelative(px) {
+      return Math.max(1, Math.round(px / annoState.unit));
+    }
+
+    const ANNO_FONT = '"Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif';
+    const annoMeasureCtx = document.createElement("canvas").getContext("2d");
+
+    function measureAnnoText(ann) {
+      annoMeasureCtx.font = `bold ${ann.fontSize || 28}px ${ANNO_FONT}`;
+      return annoMeasureCtx.measureText(ann.text || "").width;
+    }
+
+    function toggleAnnoTextControls(visible) {
+      els.annoTextGroup.style.display = visible ? "flex" : "none";
+      updateAnnoStageSize(); // 工具列換行會壓縮工作區，照片需跟著縮放才不會被裁掉
+    }
+
     function setAnnoTool(tool) {
       annoState.activeTool = tool;
+      if (tool !== "select") annoState.lastDrawTool = tool;
       document.querySelectorAll(".anno-tool-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tool === tool);
       });
 
-      if (tool === "text") {
-        els.annoTextGroup.style.display = "flex";
-      } else {
-        els.annoTextGroup.style.display = "none";
-      }
+      toggleAnnoTextControls(tool === "text");
 
       if (tool !== "select") {
         annoState.selectedIndex = -1;
@@ -2192,14 +2822,14 @@
       els.annoColorPicker.value = annoState.color;
 
       els.annoWidthRange.value = annoState.strokeWidth;
-      els.annoWidthVal.textContent = `${annoState.strokeWidth}px`;
+      els.annoWidthVal.textContent = annoState.strokeWidth;
 
       els.annoOpacityRange.value = Math.round(annoState.opacity * 100);
       els.annoOpacityVal.textContent = `${Math.round(annoState.opacity * 100)}%`;
 
       els.annoTextInput.value = annoState.text;
       els.annoFontsizeRange.value = annoState.fontSize;
-      els.annoFontsizeVal.textContent = `${annoState.fontSize}px`;
+      els.annoFontsizeVal.textContent = annoState.fontSize;
 
       els.annoUndoBtn.disabled = annoState.historyIndex <= 0;
       els.annoRedoBtn.disabled = annoState.historyIndex >= annoState.history.length - 1;
@@ -2244,7 +2874,6 @@
         const item = annoState.annotations[annoState.selectedIndex];
         item[propKey] = value;
         renderAnnoSvgShapes();
-        pushAnnoHistory();
       }
     }
 
@@ -2274,12 +2903,17 @@
       if (!photo) return;
 
       annoState.photo = photo;
-      els.annoPhotoInfo.textContent = `${photo.displayNo || photo.originalName}`;
+      const position = state.photos.indexOf(photo) + 1;
+      els.annoPhotoInfo.textContent = `${photo.displayNo || photo.originalName}（第 ${position} / ${state.photos.length} 張）`;
+      els.annoSaveNextBtn.disabled = position === state.photos.length;
 
       const img = new Image();
+      img.onerror = () => showToast(`無法開啟照片 ${photo.originalName}`, { warn: true });
       img.onload = () => {
+        if (annoState.photo !== photo) return;
         annoState.naturalWidth = img.naturalWidth || 1000;
         annoState.naturalHeight = img.naturalHeight || 1000;
+        annoState.unit = Math.max(annoState.naturalWidth, annoState.naturalHeight) / 1000;
 
         const rotation = photo.rotation || 0;
         const isRotated90or270 = rotation === 90 || rotation === 270;
@@ -2315,7 +2949,7 @@
         annoState.isDrawing = false;
         annoState.currentShape = null;
 
-        setAnnoTool("select");
+        setAnnoTool(annoState.annotations.length > 0 ? "select" : annoState.lastDrawTool);
         renderAnnoSvgShapes();
         syncAnnoControlsUI();
 
@@ -2324,6 +2958,25 @@
         requestAnimationFrame(updateAnnoStageSize);
       };
       img.src = photo.imageUrl;
+    }
+
+    function hasUnsavedAnnotations() {
+      return !!annoState.photo &&
+        JSON.stringify(annoState.annotations) !== JSON.stringify(annoState.photo.annotations || []);
+    }
+
+    function saveAnnotations() {
+      const photo = annoState.photo;
+      if (!photo || !hasUnsavedAnnotations()) return;
+      pushUndo("標註");
+      photo.annotations = JSON.parse(JSON.stringify(annoState.annotations));
+      revokeOutputCache(photo);
+      renderAll();
+    }
+
+    function requestCloseAnnotation() {
+      if (hasUnsavedAnnotations() && !confirm("標註尚未儲存，確定要放棄這次的變更嗎？")) return;
+      closeAnnotationModal();
     }
 
     function closeAnnotationModal() {
@@ -2380,15 +3033,13 @@
           if (clickedIndex >= 0) {
             const shape = annoState.annotations[clickedIndex];
             annoState.color = shape.color || annoState.color;
-            annoState.strokeWidth = shape.strokeWidth || annoState.strokeWidth;
+            if (shape.strokeWidth) annoState.strokeWidth = toRelative(shape.strokeWidth);
             annoState.opacity = shape.opacity !== undefined ? shape.opacity : annoState.opacity;
             if (shape.type === "text") {
               annoState.text = shape.text || annoState.text;
-              annoState.fontSize = shape.fontSize || annoState.fontSize;
-              els.annoTextGroup.style.display = "flex";
-            } else {
-              els.annoTextGroup.style.display = "none";
+              if (shape.fontSize) annoState.fontSize = toRelative(shape.fontSize);
             }
+            toggleAnnoTextControls(shape.type === "text");
             syncAnnoControlsUI();
 
             annoState.isDraggingShape = true;
@@ -2407,12 +3058,14 @@
             x: pt.x,
             y: pt.y,
             text: annoState.text || "標註",
-            fontSize: annoState.fontSize,
+            fontSize: toPhotoPx(annoState.fontSize),
+            angle: (360 - (annoState.photo.rotation || 0)) % 360, // 照片旋轉後文字仍保持正向
             color: annoState.color,
             opacity: annoState.opacity
           };
           annoState.annotations.push(newText);
           annoState.selectedIndex = annoState.annotations.length - 1;
+          annoState.focusTextOnRelease = true;
           pushAnnoHistory();
           renderAnnoSvgShapes();
           return;
@@ -2430,7 +3083,7 @@
             x2: pt.x,
             y2: pt.y,
             color: annoState.color,
-            strokeWidth: annoState.strokeWidth,
+            strokeWidth: toPhotoPx(annoState.strokeWidth),
             opacity: annoState.opacity
           };
         } else if (annoState.activeTool === "arrow") {
@@ -2441,7 +3094,7 @@
             x2: pt.x,
             y2: pt.y,
             color: annoState.color,
-            strokeWidth: annoState.strokeWidth,
+            strokeWidth: toPhotoPx(annoState.strokeWidth),
             opacity: annoState.opacity
           };
         } else if (annoState.activeTool === "polyline") {
@@ -2449,7 +3102,7 @@
             type: "polyline",
             points: [{ x: pt.x, y: pt.y }],
             color: annoState.color,
-            strokeWidth: annoState.strokeWidth,
+            strokeWidth: toPhotoPx(annoState.strokeWidth),
             opacity: annoState.opacity
           };
         } else if (annoState.activeTool === "ellipse") {
@@ -2460,7 +3113,7 @@
             rx: 0,
             ry: 0,
             color: annoState.color,
-            strokeWidth: annoState.strokeWidth,
+            strokeWidth: toPhotoPx(annoState.strokeWidth),
             opacity: annoState.opacity
           };
         }
@@ -2488,7 +3141,7 @@
         } else if (annoState.activeTool === "polyline") {
           const pts = annoState.currentShape.points;
           const lastPt = pts[pts.length - 1];
-          if (Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) > 2) {
+          if (Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y) > 2 * annoState.unit) {
             pts.push({ x: pt.x, y: pt.y });
           }
         } else if (annoState.activeTool === "ellipse") {
@@ -2503,6 +3156,13 @@
       });
 
       const handlePointerUp = () => {
+        if (annoState.focusTextOnRelease) {
+          annoState.focusTextOnRelease = false;
+          els.annoTextInput.focus();
+          els.annoTextInput.select();
+          return;
+        }
+
         if (annoState.isDraggingShape) {
           annoState.isDraggingShape = false;
           pushAnnoHistory();
@@ -2515,7 +3175,7 @@
 
           let valid = true;
           if (annoState.currentShape.type === "line" || annoState.currentShape.type === "arrow") {
-            if (Math.hypot(annoState.currentShape.x2 - annoState.currentShape.x1, annoState.currentShape.y2 - annoState.currentShape.y1) < 4) valid = false;
+            if (Math.hypot(annoState.currentShape.x2 - annoState.currentShape.x1, annoState.currentShape.y2 - annoState.currentShape.y1) < 4 * annoState.unit) valid = false;
           } else if (annoState.currentShape.type === "ellipse") {
             if (annoState.currentShape.rx < 2 && annoState.currentShape.ry < 2) valid = false;
           } else if (annoState.currentShape.type === "polyline") {
@@ -2566,7 +3226,7 @@
     }
 
     function hitTestAnnotation(ann, pt) {
-      const tol = Math.max(12, (ann.strokeWidth || 4) + 6);
+      const tol = Math.max(12 * annoState.unit, (ann.strokeWidth || 0) / 2 + 6 * annoState.unit);
       if (ann.type === "line" || ann.type === "arrow") {
         return distToSegment(pt, { x: ann.x1, y: ann.y1 }, { x: ann.x2, y: ann.y2 }) <= tol;
       }
@@ -2578,8 +3238,12 @@
       }
       if (ann.type === "text") {
         const fontSize = ann.fontSize || 28;
-        const textLen = (ann.text || "").length * fontSize * 0.6;
-        return pt.x >= ann.x - tol && pt.x <= ann.x + textLen + tol && pt.y >= ann.y - tol && pt.y <= ann.y + fontSize + tol;
+        const rad = -(ann.angle || 0) * Math.PI / 180;
+        const dx = pt.x - ann.x;
+        const dy = pt.y - ann.y;
+        const localX = dx * Math.cos(rad) - dy * Math.sin(rad);
+        const localY = dx * Math.sin(rad) + dy * Math.cos(rad);
+        return localX >= -tol && localX <= measureAnnoText(ann) + tol && localY >= -tol && localY <= fontSize + tol;
       }
       if (ann.type === "polyline") {
         for (let i = 0; i < ann.points.length - 1; i++) {
@@ -2635,8 +3299,8 @@
         if (isSelected) {
           const selLine = line.cloneNode(true);
           selLine.setAttribute("stroke", "#3b82f6");
-          selLine.setAttribute("stroke-width", ann.strokeWidth + 4);
-          selLine.setAttribute("stroke-dasharray", "6 4");
+          selLine.setAttribute("stroke-width", ann.strokeWidth + 4 * annoState.unit);
+          selLine.setAttribute("stroke-dasharray", `${6 * annoState.unit} ${4 * annoState.unit}`);
           selLine.setAttribute("opacity", "0.6");
           g.insertBefore(selLine, line);
         }
@@ -2668,8 +3332,8 @@
         if (isSelected) {
           const selLine = line.cloneNode(true);
           selLine.setAttribute("stroke", "#3b82f6");
-          selLine.setAttribute("stroke-width", ann.strokeWidth + 4);
-          selLine.setAttribute("stroke-dasharray", "6 4");
+          selLine.setAttribute("stroke-width", ann.strokeWidth + 4 * annoState.unit);
+          selLine.setAttribute("stroke-dasharray", `${6 * annoState.unit} ${4 * annoState.unit}`);
           selLine.setAttribute("opacity", "0.6");
           g.insertBefore(selLine, line);
         }
@@ -2688,8 +3352,8 @@
         if (isSelected) {
           const selPoly = poly.cloneNode(true);
           selPoly.setAttribute("stroke", "#3b82f6");
-          selPoly.setAttribute("stroke-width", ann.strokeWidth + 4);
-          selPoly.setAttribute("stroke-dasharray", "6 4");
+          selPoly.setAttribute("stroke-width", ann.strokeWidth + 4 * annoState.unit);
+          selPoly.setAttribute("stroke-dasharray", `${6 * annoState.unit} ${4 * annoState.unit}`);
           selPoly.setAttribute("opacity", "0.6");
           g.insertBefore(selPoly, poly);
         }
@@ -2708,8 +3372,8 @@
         if (isSelected) {
           const selEll = ell.cloneNode(true);
           selEll.setAttribute("stroke", "#3b82f6");
-          selEll.setAttribute("stroke-width", ann.strokeWidth + 4);
-          selEll.setAttribute("stroke-dasharray", "6 4");
+          selEll.setAttribute("stroke-width", ann.strokeWidth + 4 * annoState.unit);
+          selEll.setAttribute("stroke-dasharray", `${6 * annoState.unit} ${4 * annoState.unit}`);
           selEll.setAttribute("opacity", "0.6");
           g.insertBefore(selEll, ell);
         }
@@ -2720,23 +3384,24 @@
         txt.setAttribute("fill", ann.color);
         txt.setAttribute("font-size", ann.fontSize || 28);
         txt.setAttribute("font-weight", "bold");
-        txt.setAttribute("font-family", "sans-serif");
+        txt.setAttribute("font-family", ANNO_FONT);
         txt.setAttribute("dominant-baseline", "hanging");
         txt.setAttribute("opacity", opacity);
+        if (ann.angle) g.setAttribute("transform", `rotate(${ann.angle} ${ann.x} ${ann.y})`);
         txt.textContent = ann.text || "";
         g.appendChild(txt);
 
         if (isSelected) {
           const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-          const textLen = (ann.text || "").length * (ann.fontSize || 28) * 0.6;
-          rect.setAttribute("x", ann.x - 4);
-          rect.setAttribute("y", ann.y - 4);
-          rect.setAttribute("width", textLen + 8);
-          rect.setAttribute("height", (ann.fontSize || 28) + 8);
+          const pad = 4 * annoState.unit;
+          rect.setAttribute("x", ann.x - pad);
+          rect.setAttribute("y", ann.y - pad);
+          rect.setAttribute("width", measureAnnoText(ann) + pad * 2);
+          rect.setAttribute("height", (ann.fontSize || 28) + pad * 2);
           rect.setAttribute("fill", "none");
           rect.setAttribute("stroke", "#3b82f6");
-          rect.setAttribute("stroke-width", "2");
-          rect.setAttribute("stroke-dasharray", "4 4");
+          rect.setAttribute("stroke-width", 2 * annoState.unit);
+          rect.setAttribute("stroke-dasharray", `${pad} ${pad}`);
           g.insertBefore(rect, txt);
         }
       }
@@ -2812,9 +3477,13 @@
           ctx.stroke();
         } else if (ann.type === "text") {
           const fontSize = Math.max(10, Math.round((ann.fontSize || 28) * sAvg));
-          ctx.font = `bold ${fontSize}px "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif`;
-          ctx.textBaseline = "top";
-          ctx.fillText(ann.text || "", ann.x * sx, ann.y * sy);
+          ctx.font = `bold ${fontSize}px ${ANNO_FONT}`;
+          ctx.textBaseline = "hanging";
+          ctx.save();
+          ctx.translate(ann.x * sx, ann.y * sy);
+          ctx.rotate((ann.angle || 0) * Math.PI / 180);
+          ctx.fillText(ann.text || "", 0, 0);
+          ctx.restore();
         }
       });
 
@@ -2823,12 +3492,29 @@
 
     function addFiles(fileList) {
       const validTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
-      let added = false;
+      const files = Array.from(fileList);
+      const accepted = files
+        .filter((file) => validTypes.has(file.type) || (!file.type && /\.(jpe?g|png|webp)$/i.test(file.name)))
+        // 檔案總管多選的順序不固定，匯入時統一依檔名排好
+        .sort((a, b) => compareFileNames(a.name, b.name));
+      const rejected = files.filter((file) => !accepted.includes(file));
 
-      Array.from(fileList).forEach((file) => {
-        if (!validTypes.has(file.type)) return;
+      if (rejected.length > 0) {
+        const heicHint = rejected.some((file) => /\.hei[cf]$/i.test(file.name)) ? "HEIC 請先轉成 JPG。" : "";
+        showToast(`已略過 ${rejected.length} 個不支援的檔案：${rejected[0].name}${rejected.length > 1 ? " 等" : ""}。${heicHint}`, {
+          warn: true,
+          duration: 8000
+        });
+      }
+      if (accepted.length === 0) return;
 
-        state.photos.push({
+      const fileKey = (file) => `${file.name}|${file.size}|${file.lastModified}`;
+      const existing = new Set(state.photos.map((photo) => fileKey(photo.file)));
+      const duplicates = accepted.filter((file) => existing.has(fileKey(file))).length;
+
+      pushUndo(`匯入 ${accepted.length} 張照片`);
+      accepted.forEach((file) => {
+        const photo = {
           id: makeId(),
           file,
           originalName: file.name,
@@ -2841,14 +3527,14 @@
           isOverride: false,
           annotations: [],
           outputCache: {}
-        });
-        added = true;
+        };
+        state.photos.push(photo);
+        knownPhotos.add(photo);
       });
 
-      if (added) {
-        recalculateNumbering();
-        renderAll();
-      }
+      recalculateNumbering();
+      renderAll();
+      toastWithUndo(`已匯入 ${accepted.length} 張照片${duplicates ? `，其中 ${duplicates} 張與清單中的檔案重複` : ""}`);
     }
 
     function makeId() {
@@ -2881,7 +3567,10 @@
     }
 
     function revokeOutputCache(photo) {
-      Object.values(photo.outputCache || {}).forEach((url) => URL.revokeObjectURL(url));
+      Object.values(photo.outputCache || {}).forEach((entry) => {
+        entry.revoked = true;
+        if (entry.url) URL.revokeObjectURL(entry.url);
+      });
       photo.outputCache = {};
     }
 
@@ -2891,10 +3580,11 @@
     }
 
     function renderEditorList() {
-      els.photoCount.textContent = `${state.photos.length} 張`;
+      updateListStatus();
+      const renderId = ++editorRenderSerial;
 
       if (state.photos.length === 0) {
-        els.editorGrid.innerHTML = '<div class="empty-state">尚未匯入照片</div>';
+        els.editorGrid.innerHTML = '<label class="empty-state" for="file-input" style="cursor: pointer;">尚未匯入照片<br>點這裡選擇檔案，或把照片拖進視窗任何位置</label>';
         return;
       }
 
@@ -2904,25 +3594,29 @@
         return `
           <article class="photo-card" data-id="${photo.id}">
             <div class="sort-col">
+              <span class="drag-handle" draggable="true" title="按住拖曳調整順序">⠿</span>
               <button class="sort-btn" type="button" data-action="move-up" ${index === 0 ? "disabled" : ""} title="向上移">▲</button>
               <input class="index-badge" type="number" min="1" max="${state.photos.length}" step="1" value="${index + 1}" data-action="jump-index" title="輸入數字後按 Enter 直接跳到該張位置">
               <button class="sort-btn" type="button" data-action="move-down" ${index === state.photos.length - 1 ? "disabled" : ""} title="向下移">▼</button>
             </div>
             <div class="thumb" data-action="annotate" title="點擊編輯照片標註與繪圖" style="cursor: pointer;">
-              <img src="${photo.imageUrl}" alt="${escapeAttr(photo.originalName)}" style="transform: rotate(${photo.rotation}deg)">
+              <img alt="${escapeAttr(photo.originalName)}" style="transform: rotate(${photo.rotation}deg)">
             </div>
             <div class="photo-form">
               <div class="photo-field">
-                <label>基礎點號</label>
-                <input class="point-base-input" data-field="pointBase" value="${escapeAttr(photo.pointBase)}" placeholder="例：P001">
+                <label for="base-${photo.id}">基礎點號 ${index > 0 ? `<span class="mini-btns">
+                  <button class="mini-btn" type="button" tabindex="-1" data-action="same-point" title="與上一張使用相同點號">同上</button>
+                  <button class="mini-btn" type="button" tabindex="-1" data-action="next-point" title="上一張的點號加 1">+1</button>
+                </span>` : ""}</label>
+                <input class="point-base-input" id="base-${photo.id}" data-field="pointBase" value="${escapeAttr(photo.pointBase)}" placeholder="例：P001">
               </div>
               <div class="photo-field">
-                <label>顯示編號 ${photo.isOverride ? '<span class="override-tag">手動</span>' : ""}</label>
-                <input data-field="displayNo" value="${escapeAttr(photo.displayNo)}" placeholder="自動產生：P001-1">
+                <label for="no-${photo.id}">顯示編號 ${photo.isOverride ? '<span class="override-tag">手動</span>' : ""}</label>
+                <input id="no-${photo.id}" data-field="displayNo" value="${escapeAttr(photo.displayNo)}" placeholder="自動產生：P001-1">
               </div>
               <div class="photo-field wide">
-                <label>備註 <span>${sizeKB} KB</span></label>
-                <textarea data-field="note" placeholder="可輸入照片備註">${escapeHtml(photo.note)}</textarea>
+                <label for="note-${photo.id}">備註 <span class="file-meta" title="${escapeAttr(photo.originalName)}（${sizeKB} KB）">${escapeHtml(photo.originalName)}</span></label>
+                <textarea id="note-${photo.id}" data-field="note" placeholder="可輸入照片備註">${escapeHtml(photo.note)}</textarea>
               </div>
             </div>
             <div class="photo-actions">
@@ -2943,15 +3637,20 @@
         `;
       }).join("");
 
-      const renderId = ++editorRenderSerial;
       state.photos.forEach((photo) => {
-        if (!photo.annotations || photo.annotations.length === 0) return;
-        getOutputImageUrl(photo).then((url) => {
+        getThumbnailUrl(photo).then((url) => {
           if (renderId !== editorRenderSerial) return;
           const img = els.editorGrid.querySelector(`.photo-card[data-id="${photo.id}"] .thumb img`);
           if (img) img.src = url;
         });
       });
+    }
+
+    function updateListStatus() {
+      const unnumbered = state.photos.filter((photo) => !photo.displayNo.trim()).length;
+      els.photoCount.textContent = `${state.photos.length} 張`;
+      els.unnumberedBtn.hidden = unnumbered === 0;
+      els.unnumberedBtn.textContent = `${unnumbered} 張未編號`;
     }
 
     function handleEditorClick(event) {
@@ -2973,6 +3672,26 @@
       if (button.dataset.action === "annotate") openAnnotationModal(id);
       if (button.dataset.action === "rotate") rotatePhoto(id);
       if (button.dataset.action === "delete") deletePhoto(id);
+      if (button.dataset.action === "same-point") fillPointFromPrevious(id, 0);
+      if (button.dataset.action === "next-point") fillPointFromPrevious(id, 1);
+    }
+
+    function fillPointFromPrevious(id, step) {
+      const index = state.photos.findIndex((photo) => photo.id === id);
+      const previousBase = state.photos[index - 1]?.pointBase.trim();
+      if (!previousBase) {
+        showToast("上一張照片還沒有基礎點號。", { warn: true });
+        return;
+      }
+      pushUndo("填入點號");
+      state.photos[index].pointBase = batchPointBaseAt(previousBase, step);
+      state.photos[index].isOverride = false;
+      recalculateNumbering();
+      syncDisplayInputs();
+      updatePreviewTexts();
+      const input = els.editorGrid.querySelector(`.photo-card[data-id="${id}"] .point-base-input`);
+      input.value = state.photos[index].pointBase;
+      input.focus();
     }
 
     function handleEditorInput(event) {
@@ -2982,6 +3701,7 @@
       if (!photo) return;
 
       const field = input.dataset.field;
+      pushTextUndo(`${photo.id}:${field}`);
 
       if (field === "pointBase") {
         photo.pointBase = input.value;
@@ -2990,7 +3710,7 @@
         }
         recalculateNumbering();
         syncDisplayInputs();
-        renderPrintPreview();
+        updatePreviewTexts();
       }
 
       if (field === "displayNo") {
@@ -2998,27 +3718,31 @@
         photo.isOverride = input.value.trim() !== "";
         if (!photo.isOverride) recalculateNumbering();
         syncDisplayInputs();
-        renderPrintPreview();
+        updatePreviewTexts();
       }
 
       if (field === "note") {
         photo.note = input.value;
-        renderPrintPreview();
+        updatePreviewTexts();
       }
     }
 
     function handleEditorKeydown(event) {
-      if (event.key === "Enter" && event.target.classList.contains("index-badge")) {
+      // 注音等輸入法按 Enter 選字時不可跳欄
+      if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+
+      if (event.target.classList.contains("index-badge")) {
         event.preventDefault();
         commitIndexJump(event.target);
         return;
       }
 
-      if (event.key !== "Enter" || !event.target.classList.contains("point-base-input")) return;
+      const field = event.target.dataset.field;
+      if (!field || (field === "note" && event.shiftKey)) return;
       event.preventDefault();
 
-      const inputs = Array.from(document.querySelectorAll(".point-base-input"));
-      const next = inputs[inputs.indexOf(event.target) + 1];
+      const inputs = Array.from(els.editorGrid.querySelectorAll(`[data-field="${field}"]`));
+      const next = inputs[inputs.indexOf(event.target) + (event.shiftKey ? -1 : 1)];
       if (next) {
         next.focus();
         next.select();
@@ -3026,6 +3750,7 @@
     }
 
     function handleEditorFocusOut(event) {
+      textEditKey = null;
       const input = event.target;
       if (!input.classList || !input.classList.contains("index-badge")) return;
       commitIndexJump(input);
@@ -3036,16 +3761,22 @@
       const id = card?.dataset.id;
       if (!id) return;
 
+      // 重繪清單會移除此輸入框並再次觸發 focusout，避免重複執行
+      if (input.dataset.committed) return;
+
+      const currentPosition = state.photos.findIndex((photo) => photo.id === id) + 1;
       const targetPosition = parseInt(input.value, 10);
-      if (Number.isNaN(targetPosition)) {
-        renderEditorList();
+      if (Number.isNaN(targetPosition) || targetPosition === currentPosition) {
+        input.value = currentPosition; // 沒有變更就不重繪，以免打斷使用者正要點的欄位
         return;
       }
 
+      input.dataset.committed = "1";
       movePhotoTo(id, targetPosition - 1);
     }
 
     function syncDisplayInputs() {
+      updateListStatus();
       state.photos.forEach((photo) => {
         const card = els.editorGrid.querySelector(`.photo-card[data-id="${photo.id}"]`);
         if (!card) return;
@@ -3065,30 +3796,17 @@
       const index = state.photos.findIndex((photo) => photo.id === id);
       if (index === -1) return;
 
-      revokePhotoUrls(state.photos[index]);
+      const name = state.photos[index].displayNo || state.photos[index].originalName;
+      pushUndo(`刪除 ${name}`);
       state.photos.splice(index, 1);
       recalculateNumbering();
       renderAll();
+      toastWithUndo(`已刪除 ${name}`);
     }
 
     function movePhoto(id, direction) {
-      const index = state.photos.findIndex((photo) => photo.id === id);
-      if (index === -1) return;
-
-      const nextIndex = index + direction;
-      if (nextIndex < 0 || nextIndex >= state.photos.length) return;
-
-      [state.photos[index], state.photos[nextIndex]] = [state.photos[nextIndex], state.photos[index]];
-      recalculateNumbering();
-      renderAll();
-
-      requestAnimationFrame(() => {
-        const card = els.editorGrid.querySelector(`.photo-card[data-id="${id}"]`);
-        if (!card) return;
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        card.classList.add("flash");
-        setTimeout(() => card.classList.remove("flash"), 600);
-      });
+      const nextIndex = state.photos.findIndex((photo) => photo.id === id) + direction;
+      if (nextIndex >= 0 && nextIndex < state.photos.length) movePhotoTo(id, nextIndex);
     }
 
     function movePhotoTo(id, targetIndex) {
@@ -3101,24 +3819,20 @@
         return;
       }
 
+      pushUndo("調整順序");
       const [photo] = state.photos.splice(index, 1);
       state.photos.splice(clampedIndex, 0, photo);
       recalculateNumbering();
       renderAll();
 
-      requestAnimationFrame(() => {
-        const card = els.editorGrid.querySelector(`.photo-card[data-id="${id}"]`);
-        if (!card) return;
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        card.classList.add("flash");
-        setTimeout(() => card.classList.remove("flash"), 600);
-      });
+      requestAnimationFrame(() => revealEditorCard(id));
     }
 
     function rotatePhoto(id) {
       const photo = state.photos.find((item) => item.id === id);
       if (!photo) return;
 
+      pushUndo("旋轉照片");
       photo.rotation = (photo.rotation + 90) % 360;
 
       const card = els.editorGrid.querySelector(`.photo-card[data-id="${id}"]`);
@@ -3129,11 +3843,18 @@
     }
 
     function resetNumberingOverrides() {
+      const count = state.photos.filter((photo) => photo.isOverride).length;
+      if (count === 0) {
+        showToast("目前沒有手動修改的編號。");
+        return;
+      }
+      pushUndo("重設手動編號");
       state.photos.forEach((photo) => {
         photo.isOverride = false;
       });
       recalculateNumbering();
       renderAll();
+      toastWithUndo(`已重設 ${count} 張照片的手動編號`);
     }
 
     // 依起始點號與遞增量產生點號，保留前綴與數字位數（P001 → P002；控制點5 → 控制點6）
@@ -3151,7 +3872,7 @@
 
     function applyBatchNumbering() {
       if (state.photos.length === 0) {
-        alert("目前沒有照片，請先匯入照片再套用批次點號。");
+        showToast("目前沒有照片，請先匯入照片再套用批次點號。", { warn: true });
         return;
       }
 
@@ -3159,36 +3880,45 @@
       const perPoint = parseInt(els.batchPerPoint.value, 10);
 
       if (!startPoint) {
-        alert("請輸入起始點號，例如 P001。");
+        showToast("請輸入起始點號，例如 P001。", { warn: true });
         els.batchStartPoint.focus();
         return;
       }
       if (!Number.isInteger(perPoint) || perPoint < 1) {
-        alert("每點照片數必須是大於 0 的整數。");
+        showToast("每點照片數必須是大於 0 的整數。", { warn: true });
         els.batchPerPoint.focus();
         return;
       }
 
-      const hasExisting = state.photos.some((photo) => photo.pointBase.trim() !== "" || photo.isOverride);
-      if (hasExisting && !confirm("批次套用會覆蓋所有照片目前的基礎點號與手動編號，是否繼續？")) return;
+      const isNumbered = (photo) => photo.pointBase.trim() !== "" || photo.isOverride;
+      const onlyEmpty = els.batchOnlyEmpty.checked;
+      const targets = onlyEmpty ? state.photos.filter((photo) => !isNumbered(photo)) : state.photos;
+      if (targets.length === 0) {
+        showToast("所有照片都已編號。");
+        return;
+      }
+      if (!onlyEmpty && state.photos.some(isNumbered) &&
+        !confirm("批次套用會覆蓋所有照片目前的基礎點號與手動編號，是否繼續？")) return;
 
-      state.photos.forEach((photo, index) => {
-        const groupIndex = Math.floor(index / perPoint);
-        photo.pointBase = batchPointBaseAt(startPoint, groupIndex);
+      pushUndo("批次點號");
+      targets.forEach((photo, index) => {
+        photo.pointBase = batchPointBaseAt(startPoint, Math.floor(index / perPoint));
         photo.isOverride = false;
       });
 
       recalculateNumbering();
       renderAll();
+      toastWithUndo(`已為 ${targets.length} 張照片套用點號`);
     }
 
     function clearAllPhotos() {
       if (state.photos.length === 0) return;
       if (!confirm("確定要清除全部照片？此動作不會刪除原始檔，只會清空目前清單。")) return;
 
-      state.photos.forEach(revokePhotoUrls);
+      pushUndo("清除全部照片");
       state.photos = [];
       renderAll();
+      toastWithUndo("已清除全部照片");
     }
 
     function applyPreset(presetType) {
@@ -3211,6 +3941,7 @@
       }
 
       suppressRender = false;
+      savePreferences();
       renderPrintPreview();
     }
 
@@ -3228,13 +3959,15 @@
         button.classList.toggle("active", button.dataset.value === String(state.projectSettings[key]));
       });
 
-      if (!suppressRender) renderPrintPreview();
+      if (suppressRender) return;
+      savePreferences();
+      renderPrintPreview();
     }
 
     function updateMetaInfo() {
       state.projectMeta.caseName = els.projectCaseName.value.trim();
       state.projectMeta.date = els.projectDate.value;
-      renderPrintPreview();
+      updatePreviewTexts();
     }
 
     function changeZoom(value) {
@@ -3273,13 +4006,43 @@
         : "contain";
     }
 
-    async function renderPrintPreview() {
+    // 只改文字時直接更新既有頁面，不重建版面與圖片
+    function updatePreviewTexts() {
+      const byId = new Map(state.photos.map((photo) => [photo.id, photo]));
+      els.previewDesk.querySelectorAll(".page-case").forEach((node) => {
+        node.textContent = state.projectMeta.caseName || "未輸入案名";
+      });
+      els.previewDesk.querySelectorAll(".page-footer").forEach((node) => {
+        node.textContent = state.projectMeta.date ? `測量日期：${state.projectMeta.date}` : "";
+      });
+      els.previewDesk.querySelectorAll(".print-photo-card").forEach((card) => {
+        const photo = byId.get(card.dataset.id);
+        if (!photo) return;
+        card.querySelector(".print-photo-no").textContent = `點號：${photo.displayNo || "未輸入"}`;
+        const note = card.querySelector(".print-photo-note");
+        note.textContent = `備註：${photo.note || "無"}`;
+        note.title = photo.note;
+      });
+    }
+
+    // 版面同步產生、圖片非同步填入；previewJob 在所有圖片就緒後完成
+    function renderPrintPreview() {
+      previewJob = buildPrintPreview();
+      return previewJob;
+    }
+
+    async function buildPrintPreview() {
       const renderId = ++previewRenderSerial;
+      const imageJobs = [];
+      const { scrollLeft, scrollTop } = els.previewDesk;
+      const linkedId = els.previewDesk.querySelector(".print-photo-card.linked")?.dataset.id;
+      updatePrintPageStyle();
 
       const hasB90 = !!(state.b90Text && state.b90Text.trim());
 
       if (state.photos.length === 0 && !hasB90) {
         els.previewDesk.innerHTML = '<div class="empty-state">匯入照片或 B90 資料後會在這裡顯示列印預覽</div>';
+        els.pageCount.textContent = "";
         return;
       }
 
@@ -3308,6 +4071,7 @@
 
       const totalPagesCount = pages.length + b90Pages.length;
 
+      els.pageCount.textContent = `（共 ${totalPagesCount} 頁）`;
       els.previewDesk.innerHTML = "";
 
       for (const [pageIndex, pagePhotos] of pages.entries()) {
@@ -3321,7 +4085,7 @@
         const header = document.createElement("div");
         header.className = "page-header";
         header.innerHTML = `
-          <div>${escapeHtml(state.projectMeta.caseName || "未輸入案名")}</div>
+          <div class="page-case">${escapeHtml(state.projectMeta.caseName || "未輸入案名")}</div>
           <div>頁次：${pageIndex + 1} / ${totalPagesCount}</div>
         `;
 
@@ -3333,14 +4097,17 @@
 
         for (const photo of pagePhotos) {
           const card = document.createElement("div");
-          card.className = "print-photo-card";
+          card.className = `print-photo-card${photo.id === linkedId ? " linked" : ""}`;
+          card.dataset.id = photo.id;
+          card.title = "點一下可跳到左側編輯此照片";
 
           const imageBox = document.createElement("div");
           imageBox.className = "print-photo-image";
 
           const img = document.createElement("img");
-          img.src = await getOutputImageUrl(photo);
-          if (renderId !== previewRenderSerial) return;
+          imageJobs.push(getOutputImageUrl(photo).then((url) => {
+            if (renderId === previewRenderSerial) img.src = url;
+          }));
           img.alt = photo.originalName;
           img.dataset.rotation = String(photo.rotation);
           img.style.objectFit = getPreviewImageObjectFit();
@@ -3383,7 +4150,7 @@
         header.className = "page-header";
         const currentPageIndex = pages.length + b90PageIndex + 1;
         header.innerHTML = `
-          <div>${escapeHtml(state.projectMeta.caseName || "未輸入案名")}</div>
+          <div class="page-case">${escapeHtml(state.projectMeta.caseName || "未輸入案名")}</div>
           <div>頁次：${currentPageIndex} / ${totalPagesCount}</div>
         `;
 
@@ -3415,10 +4182,11 @@
         els.previewDesk.appendChild(wrapper);
       });
 
-      requestAnimationFrame(() => {
-        applyAutoPreviewZoom();
-        fitRotatedPreviewImages();
-      });
+      applyAutoPreviewZoom();
+      fitRotatedPreviewImages();
+      els.previewDesk.scrollLeft = scrollLeft;
+      els.previewDesk.scrollTop = scrollTop;
+      await Promise.all(imageJobs);
     }
 
     async function getOutputImageUrl(photo) {
@@ -3429,42 +4197,77 @@
       const hasAnnotations = Array.isArray(photo.annotations) && photo.annotations.length > 0;
 
       if (!profile && !hasAnnotations) return photo.imageUrl;
+      return getConvertedUrl(photo, qualityKey, profile);
+    }
 
+    function getThumbnailUrl(photo) {
+      return getConvertedUrl(photo, "thumbnail", { maxEdge: 240, jpegQuality: 0.8 });
+    }
+
+    // 快取轉檔工作本身，同一張照片同時被要求多次也只轉一次
+    function getConvertedUrl(photo, key, profile) {
       photo.outputCache ||= {};
-      if (photo.outputCache[qualityKey]) return photo.outputCache[qualityKey];
+      if (photo.outputCache[key]) return photo.outputCache[key].promise;
 
-      try {
-        const img = await loadImage(photo.imageUrl);
-        const sourceWidth = img.naturalWidth || img.width;
-        const sourceHeight = img.naturalHeight || img.height;
-        if (!sourceWidth || !sourceHeight) return photo.imageUrl;
+      const entry = { url: null, revoked: false };
+      photo.outputCache[key] = entry;
+      entry.promise = runConversion(() => entry.revoked ? null : convertPhoto(photo, profile))
+        .then((blob) => {
+          if (!blob || entry.revoked) return photo.imageUrl;
+          entry.url = URL.createObjectURL(blob);
+          return entry.url;
+        })
+        .catch((error) => {
+          console.warn("輸出品質/標註轉換失敗，改用原始照片。", error);
+          return photo.imageUrl;
+        });
+      return entry.promise;
+    }
 
-        const maxEdge = profile ? profile.maxEdge : Math.max(sourceWidth, sourceHeight);
-        const jpegQuality = profile ? profile.jpegQuality : 0.92;
-        const scale = Math.min(1, maxEdge / Math.max(sourceWidth, sourceHeight));
-        const width = Math.max(1, Math.round(sourceWidth * scale));
-        const height = Math.max(1, Math.round(sourceHeight * scale));
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
+    // 限制同時解碼的大圖數量，避免一次匯入大量照片時耗盡記憶體
+    const MAX_CONVERSIONS = 3;
+    const conversionQueue = [];
+    let activeConversions = 0;
 
-        const ctx = canvas.getContext("2d", { alpha: false });
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, width, height);
-        ctx.drawImage(img, 0, 0, width, height);
+    function runConversion(task) {
+      return new Promise((resolve, reject) => {
+        conversionQueue.push(() => Promise.resolve().then(task).then(resolve, reject));
+        drainConversions();
+      });
+    }
 
-        if (hasAnnotations) {
-          drawAnnotationsToCanvas(ctx, photo.annotations, width, height, sourceWidth, sourceHeight);
-        }
-
-        const blob = await canvasToBlob(canvas, "image/jpeg", jpegQuality);
-        const url = URL.createObjectURL(blob);
-        photo.outputCache[qualityKey] = url;
-        return url;
-      } catch (error) {
-        console.warn("輸出品質/標註轉換失敗，改用原始照片。", error);
-        return photo.imageUrl;
+    function drainConversions() {
+      while (activeConversions < MAX_CONVERSIONS && conversionQueue.length > 0) {
+        activeConversions += 1;
+        conversionQueue.shift()().finally(() => {
+          activeConversions -= 1;
+          drainConversions();
+        });
       }
+    }
+
+    async function convertPhoto(photo, profile) {
+      const img = await loadImage(photo.imageUrl);
+      const sourceWidth = img.naturalWidth || img.width;
+      const sourceHeight = img.naturalHeight || img.height;
+      if (!sourceWidth || !sourceHeight) return null;
+
+      const maxEdge = profile ? profile.maxEdge : Math.max(sourceWidth, sourceHeight);
+      const jpegQuality = profile ? profile.jpegQuality : 0.92;
+      const scale = Math.min(1, maxEdge / Math.max(sourceWidth, sourceHeight));
+      const width = Math.max(1, Math.round(sourceWidth * scale));
+      const height = Math.max(1, Math.round(sourceHeight * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d", { alpha: false });
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+      drawAnnotationsToCanvas(ctx, photo.annotations, width, height, sourceWidth, sourceHeight);
+
+      return canvasToBlob(canvas, "image/jpeg", jpegQuality);
     }
 
     function loadImage(src) {
@@ -3499,21 +4302,24 @@
     function fitRotatedPreviewImages() {
       document.querySelectorAll(".print-photo-image img").forEach((img) => {
         const rotation = Number.parseInt(img.dataset.rotation || "0", 10);
-        if (!rotation) {
-          img.style.transform = "";
+        const box = img.parentElement;
+        const width = box.clientWidth;
+        const height = box.clientHeight;
+
+        if ((rotation === 90 || rotation === 270) && width && height) {
+          // 先把圖框寬高對調再旋轉，轉正後的照片才能放到格子容許的最大尺寸
+          Object.assign(img.style, {
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: `${(height / width) * 100}%`,
+            height: `${(width / height) * 100}%`,
+            transform: `translate(-50%, -50%) rotate(${rotation}deg)`
+          });
           return;
         }
 
-        if (rotation === 90 || rotation === 270) {
-          const box = img.parentElement;
-          const width = box.clientWidth;
-          const height = box.clientHeight;
-          const scale = width && height ? Math.min(width / height, height / width) : 1;
-          img.style.transform = `rotate(${rotation}deg) scale(${scale})`;
-          return;
-        }
-
-        img.style.transform = `rotate(${rotation}deg)`;
+        img.style.transform = rotation ? `rotate(${rotation}deg)` : "";
       });
     }
 
@@ -3525,16 +4331,7 @@
       els.guideModal.classList.remove("active");
     }
 
-    async function triggerPrint() {
-      const hasB90 = !!(state.b90Text && state.b90Text.trim());
-      if (state.photos.length === 0 && !hasB90) {
-        alert("請先匯入照片或 B90 資料再列印。");
-        return;
-      }
-
-      await renderPrintPreview();
-      await waitForPreviewImages();
-
+    function updatePrintPageStyle() {
       let style = document.getElementById("print-page-style");
       if (!style) {
         style = document.createElement("style");
@@ -3550,13 +4347,37 @@
           }
         }
       `;
+    }
+
+    async function triggerPrint() {
+      if (els.printBtn.disabled) return;
+      const hasB90 = !!(state.b90Text && state.b90Text.trim());
+      if (state.photos.length === 0 && !hasB90) {
+        showToast("請先匯入照片或 B90 資料再列印。", { warn: true });
+        return;
+      }
+
+      els.printBtn.disabled = true;
+      els.printBtnLabel.textContent = "準備照片中…";
+      try {
+        // 等待期間若版面又變更，改等最新的一次
+        let job;
+        do {
+          job = previewJob;
+          await job;
+        } while (job !== previewJob);
+        await waitForPreviewImages();
+      } finally {
+        els.printBtn.disabled = false;
+        els.printBtnLabel.textContent = "列印 / 匯出 PDF";
+      }
 
       window.print();
     }
 
     function exportCSV() {
       if (state.photos.length === 0) {
-        alert("沒有照片可匯出。");
+        showToast("沒有照片可匯出。", { warn: true });
         return;
       }
 

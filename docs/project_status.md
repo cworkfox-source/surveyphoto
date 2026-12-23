@@ -1,7 +1,7 @@
 # Project Overview
 
 ## Current Version
-1.14.2 (2026-08-12)
+1.15.0 (2026-12-23)
 
 ## Project Goals
 Provide a single-file, offline browser tool for arranging survey photos,
@@ -18,8 +18,9 @@ the browser print/PDF workflow.
 - Batch auto-numbering tool: given a starting point number and photos-per-point count,
   one click fills every photo's base point number in list order, auto-incrementing per
   group while preserving the prefix and zero-padding width.
-- Per-photo note editing, ordering (step-by-step up/down or direct jump-to-position via
-  the numbered order badge), 90-degree rotation, single delete, and clear all.
+- Multi-step undo (Ctrl+Z) for list, numbering, text, rotation, and saved annotations.
+- Per-photo note editing, ordering (drag handle, up/down, direct jump-to-position via
+  the numbered order badge, or sort by file name / file time / reverse), 90-degree rotation, single delete, and clear all.
 - A4/A3 paper size, portrait/landscape orientation, and 2/4/6 photos per page.
 - Photo display modes: original ratio and fill without cropping.
 - Output quality modes: original, clear, and standard, backed by browser-local JPEG cache for converted modes.
@@ -75,7 +76,8 @@ the browser print/PDF workflow.
 (none)
 
 ## Known Issues
-(none)
+- Photos and case data live only in memory; reloading loses them (a leave-page warning is shown).
+  Only layout preferences are kept, in `localStorage`.
 
 ## Technical Architecture
 - Single offline `index.html` file containing HTML, CSS, and JavaScript.
@@ -105,5 +107,4 @@ No application dependencies. Verification may use a local Python HTTP server and
 
 ## Future Roadmap
 - Add persistent local save/load for work sessions.
-- Add drag-and-drop reordering.
 - Consider direct PDF generation only if browser print settings become a recurring blocker.
